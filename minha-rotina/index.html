@@ -11,7 +11,7 @@
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#111827;color:#f9fafb;padding-bottom:92px}
-header{background:linear-gradient(135deg,#7f1d1d,#991b1b 55%,#111827);padding:22px 18px 18px}
+header{background:linear-gradient(135deg,#7f1d1d,#991b1b 55%,#111827);padding:16px 18px 12px}
 h1{margin:0;font-size:34px;letter-spacing:.2px}header p{margin:6px 0 0;color:#fecaca;font-size:17px}
 main{max-width:980px;margin:0 auto;padding:16px}
 .card{background:#1f2937;border:1px solid #374151;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -43,27 +43,47 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
 #alarmOverlay.show{display:flex}.alarmBox{max-width:560px}
 #alarmTitle{font-size:38px;margin:10px 0}#alarmText{font-size:22px}
 .progress{height:16px;background:#374151;border-radius:99px;overflow:hidden}.progress div{height:100%;background:#dc2626;width:0}
-@media(min-width:800px){h1{font-size:44px}main{padding:24px}}
+.shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 4px}
+.shortcut{background:#1f2937;border:2px solid #374151;border-radius:18px;padding:14px 6px 10px;margin:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:118px}
+.shortcut:active{transform:scale(.97)}
+.shortcut svg{width:52px;height:52px}
+.shortcut .lab{font-size:19px;font-weight:800;line-height:1.1}
+.shortcut .sub{font-size:14px;color:#d1d5db;font-weight:600;line-height:1.15}
+.shortcut.water{border-color:#0369a1}.shortcut.train{border-color:#b91c1c}.shortcut.bible{border-color:#b45309}
+.nextbar{background:#7f1d1d;border-radius:16px;padding:14px 16px;margin:12px 0;font-size:20px;font-weight:800}
+.quickrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.quickrow button{flex:1;min-width:150px}
+details.card summary{font-size:20px;font-weight:800;cursor:pointer;padding:4px 0}
+@media(min-width:800px){h1{font-size:44px}main{padding:24px}.shortcuts{grid-template-columns:repeat(6,1fr)}.shortcut{min-height:132px}.shortcut svg{width:60px;height:60px}}
 </style>
 </head>
 <body>
 <header><h1>Minha Rotina</h1><p id="todayLine">Oração, treino, comida e foco — todo dia.</p></header>
 <main>
 <section id="hoje" class="active">
- <div class="hero"><div class="heart" aria-hidden="true"></div></div>
- <div class="card"><h2>Hoje</h2><p class="big" id="nextAction"></p>
- <button id="installBtn">Baixar / instalar app</button>
- <button class="alt" id="notifyBtn">Permitir notificações e segundo plano</button>
- <button class="ghost" id="icsBtn">Baixar alarmes (.ics)</button>
- <p class="muted" id="installHelp">Para instalar: toque em Baixar / instalar. Se o botão não abrir a instalação, use o menu do navegador e toque em “Adicionar à tela inicial” ou “Instalar app”.</p></div>
- <div class="card"><h2>Sono detectado</h2><p id="sleepInfo"></p>
+ <div class="shortcuts" aria-label="Atalhos rápidos">
+  <button class="shortcut water" id="waterShortcut"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C32 4 12 28 12 40a20 20 0 0 0 40 0C52 28 32 4 32 4Z" fill="#38bdf8"/><path d="M22 42a10 10 0 0 0 8 10" stroke="#e0f2fe" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span class="lab">Água</span><span class="sub"><span id="waterCount">0</span>/8 copos · tocar soma</span></button>
+  <button class="shortcut train" data-goto="treino"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="24" width="8" height="16" rx="2" fill="#f9fafb"/><rect x="13" y="18" width="8" height="28" rx="2" fill="#dc2626"/><rect x="43" y="18" width="8" height="28" rx="2" fill="#dc2626"/><rect x="52" y="24" width="8" height="16" rx="2" fill="#f9fafb"/><rect x="21" y="29" width="22" height="6" fill="#fbbf24"/></svg><span class="lab">Treino</span><span class="sub" id="trainSub">treino de hoje</span></button>
+  <button class="shortcut bible" data-goto="oracao"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 8h32a6 6 0 0 1 6 6v42H20a6 6 0 0 1-6-6Z" fill="#b45309"/><path d="M14 50a6 6 0 0 1 6-6h32" stroke="#fde68a" stroke-width="4" fill="none"/><path d="M33 18v18M25 25h16" stroke="#fff7ed" stroke-width="5" stroke-linecap="round"/></svg><span class="lab">Bíblia</span><span class="sub" id="bibleSub">leitura do dia</span></button>
+  <button class="shortcut" data-goto="oracao"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="11" fill="#fbbf24"/><path d="M32 6v6M12 26H6M58 26h-6M18 12l4 4M46 12l-4 4" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/><path d="M10 52c7-7 15-10 22-10s15 3 22 10" stroke="#f9fafb" stroke-width="6" fill="none" stroke-linecap="round"/></svg><span class="lab">Oração</span><span class="sub">manhã e noite</span></button>
+  <button class="shortcut" data-goto="comida"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" fill="#f9fafb"/><circle cx="32" cy="34" r="14" fill="#dc2626"/><circle cx="27" cy="30" r="4" fill="#fbbf24"/><circle cx="38" cy="38" r="4" fill="#22c55e"/><path d="M14 12v14M10 12v8a4 4 0 0 0 8 0v-8" stroke="#e5e7eb" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span class="lab">Comida</span><span class="sub">pratos do dia</span></button>
+  <button class="shortcut" data-goto="alarmes"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10a16 16 0 0 1 16 16c0 12 4 16 4 16H12s4-4 4-16a16 16 0 0 1 16-16Z" fill="#fbbf24"/><circle cx="32" cy="50" r="6" fill="#dc2626"/><path d="M32 4v6" stroke="#f9fafb" stroke-width="5" stroke-linecap="round"/></svg><span class="lab">Alarmes</span><span class="sub">com fala</span></button>
+ </div>
+ <div class="nextbar" id="nextAction"></div>
+ <div class="quickrow">
+  <button id="installBtn">Instalar no celular</button>
+  <button class="alt" id="notifyBtn">Permitir segundo plano</button>
+  <button class="ghost" id="icsBtn">Baixar alarmes</button>
+ </div>
+ <p class="muted" id="installHelp">Para virar app no celular: toque em Instalar no celular. Se não abrir, use os três pontinhos do navegador e toque em “Adicionar à tela inicial” ou “Instalar app”. Depois abre em tela cheia pelo ícone, igual aplicativo.</p>
+ <div class="card"><h2>Rotina de hoje</h2><div id="steps"></div>
+ <p><button class="ghost" id="waterReset">Zerar água do dia</button></p></div>
+ <details class="card"><summary>Sono detectado</summary>
+ <p id="sleepInfo"></p>
  <label>Acordou <input type="time" id="wakeInput"></label>
  <label>Dormiu <input type="time" id="sleepInput"></label>
  <button id="saveSleep">Salvar horários</button>
- <p class="muted">Ao abrir o app de manhã, ele registra a hora que você acordou. À noite, a última atividade depois das 22h vira hora de dormir. Dá para corrigir acima.</p></div>
- <div class="card"><h2>Rotina do dia</h2><div id="steps"></div></div>
- <div class="card"><h2>Água</h2><p class="big"><span id="waterCount">0</span>/8 copos</p><div class="progress"><div id="waterBar"></div></div>
- <button id="waterAdd">Bebi um copo de água</button><button class="ghost" id="waterReset">Zerar</button></div>
+ <p class="muted">Ao abrir de manhã, registra a hora que acordou. À noite, a última atividade depois das 22h vira hora de dormir.</p></details>
 </section>
 
 <section id="oracao">
@@ -174,7 +194,7 @@ function renderSteps(){
  const next=steps.find(s=>s[0]>=hm)||steps[0];
  $("#nextAction").textContent="Próxima ação: "+next[0]+" — "+next[1];
 }
-function renderWater(){const n=store.get("water-"+todayKey(),0);$("#waterCount").textContent=n;$("#waterBar").style.width=Math.min(100,n/8*100)+"%"}
+function renderWater(){const n=store.get("water-"+todayKey(),0);$("#waterCount").textContent=n;}
 function renderMenu(date){
  const m=menuFor(date);$("#menuDate").value=date.toISOString().slice(0,10);
  $("#menuTitle").textContent="Dia "+(dayIndex(date)+1)+" de 120 — "+date.toLocaleDateString("pt-BR");
@@ -190,7 +210,7 @@ const workouts=[
 function renderWorkout(){
  const byDay=["Descanso","Força","Cardio","Força","Mobilidade","Força","Caminhada"];
  const today=byDay[new Date().getDay()];
- $("#todayWorkout").textContent="Treino de hoje: "+today;
+ $("#todayWorkout").textContent="Treino de hoje: "+today;const ts=$("#trainSub");if(ts)ts.textContent=today;
  $("#workoutTypes").innerHTML=workouts.map(w=>`<div class="step"><div style="flex:1"><strong>${w[0]}</strong><div class="muted">${w[1]}</div></div></div>`).join("");
  const vids=[["Força em casa para iniciantes","PcGrs_FZj2Y"],["Cardio sem equipamentos","xG9jLDPyPfo"],["Força corpo todo sem equipamentos","2FazNeTr6YI"],["Cardio para iniciantes","1xK1JwMdkxc"]];
  $("#videos").innerHTML=vids.map(v=>`<div><h3>${v[0]}</h3><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${v[1]}" title="${v[0]}" allowfullscreen></iframe></div>`).join("")
@@ -255,11 +275,13 @@ function downloadICS(){
 }
 $("#icsBtn").onclick=downloadICS;$("#icsBtn2").onclick=downloadICS;
 
-$$("#menu button").forEach(b=>b.onclick=()=>{
- $$("#menu button").forEach(x=>x.classList.remove("active"));b.classList.add("active");
- $$("section").forEach(s=>s.classList.remove("active"));$("#"+b.dataset.tab).classList.add("active");window.scrollTo(0,0);
-});
-$("#waterAdd").onclick=()=>{store.set("water-"+todayKey(),store.get("water-"+todayKey(),0)+1);renderWater()};
+function showTab(tab){
+ $$("#menu button").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));
+ $$("section").forEach(s=>s.classList.toggle("active",s.id===tab));window.scrollTo(0,0);
+}
+$$("#menu button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$$("[data-goto]").forEach(b=>b.onclick=()=>showTab(b.dataset.goto));
+$("#waterShortcut").onclick=()=>{store.set("water-"+todayKey(),store.get("water-"+todayKey(),0)+1);renderWater();if(navigator.vibrate)navigator.vibrate(60)};
 $("#waterReset").onclick=()=>{store.set("water-"+todayKey(),0);renderWater()};
 
 let menuDate=new Date(); if(menuDate<new Date("2027-01-01"))menuDate=new Date("2027-01-01T12:00:00");
@@ -295,7 +317,7 @@ const di=dayIndex(now<new Date("2027-01-01")?new Date("2027-01-01T12:00:00"):now
 $("#morningPrayer").textContent=prayersM[di%prayersM.length];
 $("#nightPrayer").textContent=prayersN[di%prayersN.length];
 const reading=bibleFor(now<new Date("2027-01-01")?new Date("2027-01-01T12:00:00"):now);
-$("#bibleReading").textContent=reading;
+$("#bibleReading").textContent=reading;$("#bibleSub").textContent=reading;
 $("#bibleLink").href="https://www.bibliaonline.com.br/acf/"+encodeURIComponent(reading);
 $("#speakPrayer").onclick=()=>speak("Oração da manhã. "+$("#morningPrayer").textContent+" Leitura bíblica do dia: "+reading);
 renderSteps();renderWater();renderMenu(menuDate);renderWorkout();renderAlarms();renderMetrics();initSleep();

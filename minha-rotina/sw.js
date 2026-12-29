@@ -1,4 +1,4 @@
-const CACHE = "minha-rotina-v1";
+const CACHE = "minha-rotina-v2";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
