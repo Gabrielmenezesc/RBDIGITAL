@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minha Rotina</title>
+<meta name="description" content="Rotina diária com oração, leitura bíblica, treino em casa, comida sem carne de porco e alarmes com fala.">
+<meta name="theme-color" content="#7f1d1d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#111827;color:#f9fafb;padding-bottom:92px}
+header{background:linear-gradient(135deg,#7f1d1d,#991b1b 55%,#111827);padding:22px 18px 18px}
+h1{margin:0;font-size:34px;letter-spacing:.2px}header p{margin:6px 0 0;color:#fecaca;font-size:17px}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:#1f2937;border:1px solid #374151;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+h2{margin:0 0 10px;font-size:26px}h3{margin:16px 0 8px;font-size:20px}
+p,li{font-size:17px;line-height:1.5}.muted{color:#d1d5db}.big{font-size:22px}
+button,.btn{display:inline-block;background:#dc2626;color:#fff;border:0;border-radius:14px;padding:14px 18px;font-size:18px;font-weight:700;cursor:pointer;text-decoration:none;margin:6px 6px 6px 0}
+button.alt,.btn.alt{background:#f9fafb;color:#111827}button.ghost{background:#374151}
+input,select{font-size:18px;padding:12px;border-radius:12px;border:1px solid #4b5563;background:#111827;color:#fff;margin:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.step{display:flex;gap:12px;align-items:flex-start;background:#111827;border:1px solid #374151;border-radius:14px;padding:14px;margin:10px 0}
+.time{font-weight:800;color:#fca5a5;min-width:58px;font-size:18px}
+.done{opacity:.65}.done .what{text-decoration:line-through}
+nav{position:fixed;left:0;right:0;bottom:0;background:#030712;border-top:1px solid #374151;display:grid;grid-template-columns:repeat(6,1fr);z-index:50}
+nav button{background:none;color:#e5e7eb;border-radius:0;margin:0;padding:12px 2px;font-size:15px}
+nav button.active{background:#7f1d1d;color:#fff}
+section{display:none}section.active{display:block}
+.hero{height:190px;border-radius:18px;background:radial-gradient(circle at 30% 30%,#fca5a5,transparent 35%),linear-gradient(135deg,#7f1d1d,#111827 70%);display:flex;align-items:flex-end;padding:18px;margin:14px 0}
+.heart{width:74px;height:74px;background:#dc2626;transform:rotate(45deg);border-radius:14px;animation:pulse 1.1s infinite;box-shadow:0 0 45px rgba(220,38,38,.8)}
+@keyframes pulse{0%,100%{transform:rotate(45deg) scale(1)}50%{transform:rotate(45deg) scale(1.14)}}
+.doll{width:120px;height:150px;margin:8px auto;position:relative}
+.doll .head{width:38px;height:38px;border-radius:50%;background:#fbbf24;margin:0 auto}
+.doll .body{width:16px;height:62px;background:#dc2626;margin:2px auto;border-radius:8px;transform-origin:top;animation:swing 1s infinite alternate}
+.doll .arm{position:absolute;top:48px;width:52px;height:12px;background:#f9fafb;border-radius:8px;transform-origin:left center;animation:arm 1s infinite alternate}
+.doll .arm.r{right:2px;transform-origin:right center}.doll .arm.l{left:2px}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes arm{from{transform:rotate(-18deg)}to{transform:rotate(24deg)}}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+#alarmOverlay{display:none;position:fixed;inset:0;background:rgba(3,7,18,.96);z-index:100;padding:24px;align-items:center;justify-content:center;text-align:center}
+#alarmOverlay.show{display:flex}.alarmBox{max-width:560px}
+#alarmTitle{font-size:38px;margin:10px 0}#alarmText{font-size:22px}
+.progress{height:16px;background:#374151;border-radius:99px;overflow:hidden}.progress div{height:100%;background:#dc2626;width:0}
+@media(min-width:800px){h1{font-size:44px}main{padding:24px}}
+</style>
+</head>
+<body>
+<header><h1>Minha Rotina</h1><p id="todayLine">Oração, treino, comida e foco — todo dia.</p></header>
+<main>
+<section id="hoje" class="active">
+ <div class="hero"><div class="heart" aria-hidden="true"></div></div>
+ <div class="card"><h2>Hoje</h2><p class="big" id="nextAction"></p>
+ <button id="installBtn">Baixar / instalar app</button>
+ <button class="alt" id="notifyBtn">Permitir notificações e segundo plano</button>
+ <button class="ghost" id="icsBtn">Baixar alarmes (.ics)</button>
+ <p class="muted" id="installHelp">Para instalar: toque em Baixar / instalar. Se o botão não abrir a instalação, use o menu do navegador e toque em “Adicionar à tela inicial” ou “Instalar app”.</p></div>
+ <div class="card"><h2>Sono detectado</h2><p id="sleepInfo"></p>
+ <label>Acordou <input type="time" id="wakeInput"></label>
+ <label>Dormiu <input type="time" id="sleepInput"></label>
+ <button id="saveSleep">Salvar horários</button>
+ <p class="muted">Ao abrir o app de manhã, ele registra a hora que você acordou. À noite, a última atividade depois das 22h vira hora de dormir. Dá para corrigir acima.</p></div>
+ <div class="card"><h2>Rotina do dia</h2><div id="steps"></div></div>
+ <div class="card"><h2>Água</h2><p class="big"><span id="waterCount">0</span>/8 copos</p><div class="progress"><div id="waterBar"></div></div>
+ <button id="waterAdd">Bebi um copo de água</button><button class="ghost" id="waterReset">Zerar</button></div>
+</section>
+
+<section id="oracao">
+ <div class="card"><h2>Momento de oração</h2>
+ <h3>05:05 — Oração da manhã</h3><p id="morningPrayer"></p>
+ <h3>05:08 — Leitura bíblica do dia</h3><p class="big" id="bibleReading"></p>
+ <p><a class="btn alt" id="bibleLink" target="_blank" rel="noopener">Abrir a Bíblia online</a></p>
+ <h3>21:30 — Oração da noite</h3><p id="nightPrayer"></p>
+ <button id="speakPrayer">Ouvir oração e leitura</button></div>
+</section>
+
+<section id="treino">
+ <div class="card"><h2>Treino em casa</h2><div class="doll" aria-hidden="true"><div class="head"></div><div class="arm l"></div><div class="arm r"></div><div class="body"></div></div>
+ <p class="big" id="todayWorkout"></p><div id="workoutTypes"></div>
+ <h3>Cronômetro</h3><p class="big" id="timer">00:30</p>
+ <button data-timer="30">30 segundos</button><button data-timer="60">1 minuto</button><button class="ghost" id="timerStop">Parar</button></div>
+ <div class="card"><h2>Vídeos reais de treino</h2><div class="grid" id="videos"></div>
+ <p class="muted">Pare se sentir dor, tontura ou falta de ar. Treino não substitui orientação de profissional de saúde.</p></div>
+</section>
+
+<section id="comida">
+ <div class="card"><h2>Comida do dia</h2><p class="muted">Cardápio de 1º de janeiro a 30 de abril de 2027, sem carne de porco. Café da manhã, lanches, almoço, jantar e ceia mudam todo dia.</p>
+ <p><button id="prevDay" class="ghost">Dia anterior</button><button id="nextDay">Próximo dia</button>
+ <input type="date" id="menuDate" min="2027-01-01" max="2027-04-30"></p>
+ <h3 id="menuTitle"></h3><div id="menu"></div></div>
+ <div class="card"><h2>Lista de compras base</h2><p>Ovos, frango, carne bovina magra, peixe, arroz, feijão, aveia, tapioca, batata-doce, mandioca, frutas, verduras, iogurte natural, leite, queijo branco, castanhas e azeite.</p></div>
+</section>
+
+<section id="alarmes">
+ <div class="card"><h2>Alarmes com fala</h2>
+ <p>Ative e deixe o app aberto ou instalado. No horário, ele apita, vibra, mostra a tela do alarme e fala o que deve ser feito.</p>
+ <button id="alarmToggle">Ativar alarmes com fala</button>
+ <button class="alt" id="alarmTest">Testar alarme agora</button>
+ <button class="ghost" id="icsBtn2">Baixar alarmes para o calendário (.ics)</button>
+ <p class="big" id="nextAlarm"></p>
+ <h3>Segundo plano no celular</h3>
+ <ol><li>Toque em “Permitir notificações e segundo plano”.</li><li>No Android: Configurações &gt; Apps &gt; navegador ou Minha Rotina &gt; Bateria &gt; Sem restrição.</li><li>Baixe os alarmes .ics e adicione ao calendário: eles tocam todo dia mesmo com o app fechado.</li></ol>
+ <div id="alarmList"></div></div>
+</section>
+
+<section id="meta">
+ <div class="card"><h2>Meta janeiro a abril de 2027</h2>
+ <p>Perder gordura e ganhar massa ao mesmo tempo é recomposição corporal. Perder até 10 kg de gordura em 4 meses é meta forte e possível com constância; ganhar 10 kg de músculo puro no mesmo período é mais do que o corpo costuma construir. Sem promessa garantida: o plano é constância, proteína, treino progressivo, sono e água.</p>
+ <p><label>Peso (kg) <input type="number" step="0.1" id="weight"></label>
+ <label>Cintura (cm) <input type="number" step="0.1" id="waist"></label>
+ <button id="saveMetric">Salvar medida</button></p><div id="metrics"></div></div>
+ <div class="card"><h2>Links</h2>
+ <p><a class="btn alt" href="https://github.com/Gabrielmenezesc/RBDIGITAL/tree/main/minha-rotina" target="_blank" rel="noopener">Código no GitHub</a>
+ <a class="btn ghost" href="https://gabrielmenezesc.github.io/RBDIGITAL/portfolio/" target="_blank" rel="noopener">Portfólio do Gabriel</a></p>
+ <p class="muted">Este app funciona em qualquer celular ou PC pelo navegador, sem depender de conta. Seus registros ficam salvos neste aparelho.</p></div>
+</section>
+</main>
+
+<nav id="menu">
+ <button data-tab="hoje" class="active">Hoje</button><button data-tab="oracao">Oração</button><button data-tab="treino">Treino</button><button data-tab="comida">Comida</button><button data-tab="alarmes">Alarmes</button><button data-tab="meta">Meta</button>
+</nav>
+
+<div id="alarmOverlay"><div class="alarmBox"><p class="big">Alarme da rotina</p><h2 id="alarmTitle"></h2><p id="alarmText"></p>
+<button id="alarmDone">Feito</button><button class="alt" id="alarmSpeak">Ouvir de novo</button><button class="ghost" id="alarmSnooze">Soneca 5 min</button></div></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+const todayKey=()=>new Date().toISOString().slice(0,10);
+const steps=[
+["05:00","Acordar","Levante, agradeça e beba um copo de água."],
+["05:05","Oração da manhã","Momento de oração e gratidão."],
+["05:08","Leitura bíblica","Leia o capítulo do dia."],
+["05:15","Treino em casa","Faça o treino do dia com calma e técnica."],
+["05:35","Banho","Banho e se arrume para o dia."],
+["05:45","Café da manhã","Coma o café da manhã do cardápio."],
+["05:55","Sair para o trabalho","Saia de casa para o trabalho."],
+["07:12","Trabalho","Começo do trabalho, segunda a sexta."],
+["12:00","Almoço","Almoce o prato do dia e beba água."],
+["16:36","Fim do trabalho","Fim do expediente."],
+["18:20","Chegar em casa","Chegou em casa. Troque de roupa e descanse um pouco."],
+["19:00","Jantar","Jante o prato do dia."],
+["21:30","Oração da noite","Agradeça pelo dia e entregue a noite a Deus."],
+["22:00","Dormir","Hora de dormir. Desligue o celular."]];
+const waterTimes=["07:00","09:00","11:00","13:00","15:00","17:00","20:00"];
+const alarms=[...steps.map(s=>({time:s[0],title:s[1],text:s[2]})),...waterTimes.map(t=>({time:t,title:"Beber água",text:"Beba um copo de água agora."}))].sort((a,b)=>a.time.localeCompare(b.time));
+
+function dayIndex(date){const start=new Date("2027-01-01T12:00:00");return Math.max(0,Math.min(119,Math.floor((date-start)/86400000)))}
+function menuFor(date){
+ const i=dayIndex(date);
+ const cafe=["Ovos mexidos, tapioca com queijo branco e mamão","Aveia com banana, leite e castanhas","Cuscuz de milho com ovo cozido e café com leite","Iogurte natural com granola sem açúcar e morango","Pão integral com ovo, queijo branco e laranja","Batata-doce cozida, ovos mexidos e melão","Vitamina de banana com aveia e pasta de amendoim","Tapioca com frango desfiado e suco de laranja","Mingau de aveia com maçã e canela","Omelete de legumes com torrada integral"];
+ const proteina=["frango grelhado","carne moída magra refogada","peixe assado","frango desfiado","bife bovino magro","omelete reforçado","atum com legumes","frango ao curry leve","carne de panela magra","peixe grelhado"];
+ const carbo=["arroz e feijão","arroz integral e lentilha","batata-doce assada","mandioca cozida","macarrão integral","purê de abóbora","quinoa com legumes","arroz com cenoura e feijão preto","batata inglesa assada","cuscuz nordestino"];
+ const salada=["salada de alface, tomate e cenoura","vinagrete e folhas verdes","brócolis e couve-flor no vapor","salada de pepino, tomate e cebola","abobrinha e cenoura refogadas","couve refogada e tomate","salada de repolho com cenoura","vagem e abóbora assadas","mix de folhas com beterraba","legumes grelhados"];
+ const lanche=["iogurte natural com fruta","castanhas e uma maçã","ovo cozido e banana","queijo branco com mamão","vitamina de leite com morango","sanduíche integral de frango","pipoca sem manteiga e suco natural","iogurte com aveia","fruta com pasta de amendoim","leite com cacau e aveia"];
+ const ceia=["chá de camomila e iogurte natural","leite morno com canela","uma fruta e castanhas","iogurte com aveia","chá de erva-doce e queijo branco"];
+ const pick=(arr,off)=>arr[(i+off)%arr.length];
+ return {cafe:pick(cafe,0),lancheManha:pick(lanche,3),almoco:pick(proteina,0)+", "+pick(carbo,2)+", "+pick(salada,4),
+ lancheTarde:pick(lanche,6),jantar:pick(proteina,5)+", "+pick(carbo,7)+", "+pick(salada,1),ceia:pick(ceia,2)};
+}
+const bibleBooks=[["Gênesis",50],["Êxodo",40],["Salmos",150],["Provérbios",31],["Isaías",66],["Mateus",28],["Marcos",16],["Lucas",24],["João",21],["Atos",28],["Romanos",16],["Efésios",6]];
+function bibleFor(date){let n=dayIndex(date);for(const [book,ch] of bibleBooks){if(n<ch)return book+" "+(n+1);n-=ch}return "Salmos "+((n%150)+1)}
+const prayersM=["Senhor, obrigado por mais um dia. Guia meus passos, guarda minha família e me dá força, saúde e sabedoria para cumprir minha rotina com fé e constância. Amém.",
+"Deus, entrego este dia nas Tuas mãos. Abençoa meu trabalho, meu corpo e minha mente. Que eu tenha disciplina, paz e gratidão em tudo. Amém."];
+const prayersN=["Senhor, obrigado pelo dia de hoje. Perdoa minhas falhas, guarda meu sono e renova minhas forças para amanhã. Amém.",
+"Deus, descanso em Ti nesta noite. Cuida da minha casa e da minha família, e me acorda com saúde e disposição. Amém."];
+
+function renderSteps(){
+ const done=store.get("done-"+todayKey(),{});
+ $("#steps").innerHTML=steps.map((s,i)=>`<div class="step ${done[i]?"done":""}"><div class="time">${s[0]}</div><div style="flex:1"><strong class="what">${s[1]}</strong><div class="muted">${s[2]}</div></div><button data-step="${i}">${done[i]?"Feito":"Marcar"}</button></div>`).join("");
+ $$("[data-step]").forEach(b=>b.onclick=()=>{const d=store.get("done-"+todayKey(),{});d[b.dataset.step]=!d[b.dataset.step];store.set("done-"+todayKey(),d);renderSteps()});
+ const now=new Date(),hm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+ const next=steps.find(s=>s[0]>=hm)||steps[0];
+ $("#nextAction").textContent="Próxima ação: "+next[0]+" — "+next[1];
+}
+function renderWater(){const n=store.get("water-"+todayKey(),0);$("#waterCount").textContent=n;$("#waterBar").style.width=Math.min(100,n/8*100)+"%"}
+function renderMenu(date){
+ const m=menuFor(date);$("#menuDate").value=date.toISOString().slice(0,10);
+ $("#menuTitle").textContent="Dia "+(dayIndex(date)+1)+" de 120 — "+date.toLocaleDateString("pt-BR");
+ $("#menu").innerHTML=[["Café da manhã",m.cafe],["Lanche da manhã",m.lancheManha],["Almoço",m.almoco],["Lanche da tarde",m.lancheTarde],["Jantar",m.jantar],["Ceia",m.ceia]]
+ .map(x=>`<div class="step"><div style="flex:1"><strong>${x[0]}</strong><div class="muted">${x[1]}</div></div></div>`).join("");
+}
+const workouts=[
+["Força","Agachamento, flexão, afundo, elevação de quadril e prancha. 3 séries, descanso de 1 a 2 minutos."],
+["Cardio","Polichinelo leve, marcha rápida no lugar, escalador lento e corrida estacionária. 30 segundos cada, 4 voltas."],
+["Mobilidade","Alongamento de pescoço, ombros, coluna, quadril e pernas, sem forçar. 10 a 15 minutos."],
+["Caminhada","Caminhada em ritmo firme, 25 a 40 minutos, postura ereta e respiração controlada."],
+["Descanso","Descanso ativo: alongamento leve, água e sono em dia. Músculo também cresce descansando."]];
+function renderWorkout(){
+ const byDay=["Descanso","Força","Cardio","Força","Mobilidade","Força","Caminhada"];
+ const today=byDay[new Date().getDay()];
+ $("#todayWorkout").textContent="Treino de hoje: "+today;
+ $("#workoutTypes").innerHTML=workouts.map(w=>`<div class="step"><div style="flex:1"><strong>${w[0]}</strong><div class="muted">${w[1]}</div></div></div>`).join("");
+ const vids=[["Força em casa para iniciantes","PcGrs_FZj2Y"],["Cardio sem equipamentos","xG9jLDPyPfo"],["Força corpo todo sem equipamentos","2FazNeTr6YI"],["Cardio para iniciantes","1xK1JwMdkxc"]];
+ $("#videos").innerHTML=vids.map(v=>`<div><h3>${v[0]}</h3><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${v[1]}" title="${v[0]}" allowfullscreen></iframe></div>`).join("")
+ +`<div><h3>Mobilidade e alongamento</h3><p><a class="btn alt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=mobilidade+e+alongamento+em+casa+iniciante">Ver vídeos de mobilidade no YouTube</a></p></div>`;
+}
+function renderAlarms(){
+ const off=store.get("alarmsOff",{});
+ $("#alarmList").innerHTML=alarms.map((a,i)=>`<div class="step"><div class="time">${a.time}</div><div style="flex:1"><strong>${a.title}</strong><div class="muted">${a.text}</div></div><button data-alarm="${i}" class="${off[i]?"ghost":""}">${off[i]?"Desligado":"Ligado"}</button><button data-hear="${i}" class="alt">Ouvir</button></div>`).join("");
+ $$("[data-alarm]").forEach(b=>b.onclick=()=>{const o=store.get("alarmsOff",{});o[b.dataset.alarm]=!o[b.dataset.alarm];store.set("alarmsOff",o);renderAlarms();updateNextAlarm()});
+ $$("[data-hear]").forEach(b=>b.onclick=()=>speak(alarms[b.dataset.hear].title+". "+alarms[b.dataset.hear].text));
+ updateNextAlarm();
+}
+function speak(text){try{const u=new SpeechSynthesisUtterance(text);u.lang="pt-BR";u.rate=0.98;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function beep(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();[0,0.35,0.7].forEach(t=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.25,ctx.currentTime+t);o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.28)})}catch(e){} if(navigator.vibrate)navigator.vibrate([300,150,300])}
+let currentAlarm=null,snoozeUntil=0;
+function fireAlarm(a){currentAlarm=a;$("#alarmTitle").textContent=a.time+" — "+a.title;$("#alarmText").textContent=a.text;$("#alarmOverlay").classList.add("show");beep();speak(a.title+". "+a.text);
+ if("Notification" in window&&Notification.permission==="granted"){try{new Notification("Minha Rotina — "+a.title,{body:a.text})}catch(e){}}}
+function alarmsOn(){return store.get("alarmsOn",false)}
+function updateNextAlarm(){
+ $("#alarmToggle").textContent=alarmsOn()?"Alarmes ativados — tocar para desligar":"Ativar alarmes com fala";
+ const now=new Date(),hm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+ const off=store.get("alarmsOff",{});
+ const next=alarms.find((a,i)=>!off[i]&&a.time>hm)||alarms.find((a,i)=>!off[i]);
+ $("#nextAlarm").textContent=alarmsOn()&&next?("Próximo alarme: "+next.time+" — "+next.title):"Alarmes desligados.";
+}
+setInterval(()=>{
+ const now=new Date(),hm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+ store.set("lastActivity",Date.now());
+ if(!alarmsOn())return;
+ const off=store.get("alarmsOff",{}),fired=store.get("fired-"+todayKey(),{});
+ alarms.forEach((a,i)=>{if(!off[i]&&a.time===hm&&!fired[i]&&Date.now()>=snoozeUntil){fired[i]=1;store.set("fired-"+todayKey(),fired);fireAlarm(a)}});
+},15000);
+$("#alarmToggle").onclick=async()=>{store.set("alarmsOn",!alarmsOn());if(alarmsOn()){await askNotify();speak("Alarmes ativados")}updateNextAlarm()};
+$("#alarmTest").onclick=()=>fireAlarm({time:"Agora",title:"Beber água",text:"Beba um copo de água agora."});
+$("#alarmDone").onclick=()=>{$("#alarmOverlay").classList.remove("show");if(currentAlarm&&currentAlarm.title==="Beber água"){store.set("water-"+todayKey(),store.get("water-"+todayKey(),0)+1);renderWater()}};
+$("#alarmSpeak").onclick=()=>currentAlarm&&speak(currentAlarm.title+". "+currentAlarm.text);
+$("#alarmSnooze").onclick=()=>{snoozeUntil=Date.now()+5*60000;$("#alarmOverlay").classList.remove("show");const a=currentAlarm;setTimeout(()=>a&&fireAlarm(a),5*60000)};
+
+async function askNotify(){
+ if(!("Notification" in window)){alert("Este navegador não suporta notificações. Baixe os alarmes .ics para o calendário.");return}
+ const p=await Notification.requestPermission();
+ alert(p==="granted"?"Notificações permitidas. Para funcionar em segundo plano no Android: Configurações > Apps > navegador ou Minha Rotina > Bateria > Sem restrição. E baixe os alarmes .ics para o calendário.":"Permissão não concedida. Você ainda pode baixar os alarmes .ics para o calendário, que tocam com o app fechado.");
+}
+$("#notifyBtn").onclick=askNotify;
+
+let installPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e});
+$("#installBtn").onclick=async()=>{
+ if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}
+ else{$("#installHelp").scrollIntoView({behavior:"smooth"});alert("Para baixar/instalar: abra o menu do navegador (três pontinhos) e toque em Adicionar à tela inicial ou Instalar app. Depois ele abre como aplicativo e funciona offline.")}
+};
+function downloadICS(){
+ const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Minha Rotina//PT-BR//"];
+ alarms.forEach((a,i)=>{const [h,m]=a.time.split(":");
+  lines.push("BEGIN:VEVENT","UID:minha-rotina-"+i+"@gabriel","DTSTAMP:20270101T000000Z",
+  "DTSTART;TZID=America/Sao_Paulo:20270101T"+h+m+"00","RRULE:FREQ=DAILY",
+  "SUMMARY:Minha Rotina — "+a.title,"DESCRIPTION:"+a.text,
+  "BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:"+a.title,"END:VALARM","END:VEVENT")});
+ lines.push("END:VCALENDAR");
+ const blob=new Blob([lines.join("\r\n")],{type:"text/calendar"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="alarmes-minha-rotina.ics";a.click();URL.revokeObjectURL(a.href);
+}
+$("#icsBtn").onclick=downloadICS;$("#icsBtn2").onclick=downloadICS;
+
+$$("#menu button").forEach(b=>b.onclick=()=>{
+ $$("#menu button").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+ $$("section").forEach(s=>s.classList.remove("active"));$("#"+b.dataset.tab).classList.add("active");window.scrollTo(0,0);
+});
+$("#waterAdd").onclick=()=>{store.set("water-"+todayKey(),store.get("water-"+todayKey(),0)+1);renderWater()};
+$("#waterReset").onclick=()=>{store.set("water-"+todayKey(),0);renderWater()};
+
+let menuDate=new Date(); if(menuDate<new Date("2027-01-01"))menuDate=new Date("2027-01-01T12:00:00");
+$("#prevDay").onclick=()=>{menuDate.setDate(menuDate.getDate()-1);renderMenu(menuDate)};
+$("#nextDay").onclick=()=>{menuDate.setDate(menuDate.getDate()+1);renderMenu(menuDate)};
+$("#menuDate").onchange=e=>{menuDate=new Date(e.target.value+"T12:00:00");renderMenu(menuDate)};
+
+let timerInt=null;
+$$("[data-timer]").forEach(b=>b.onclick=()=>{let s=+b.dataset.timer;clearInterval(timerInt);
+ const show=()=>$("#timer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");show();
+ timerInt=setInterval(()=>{s--;show();if(s<=0){clearInterval(timerInt);beep();speak("Tempo! Próximo exercício.")}},1000)});
+$("#timerStop").onclick=()=>clearInterval(timerInt);
+
+$("#saveMetric").onclick=()=>{
+ const list=store.get("metrics",[]);list.push({date:todayKey(),weight:$("#weight").value,waist:$("#waist").value});
+ store.set("metrics",list);renderMetrics()};
+function renderMetrics(){const list=store.get("metrics",[]);
+ $("#metrics").innerHTML=list.slice(-10).reverse().map(m=>`<div class="step"><div style="flex:1"><strong>${m.date}</strong><div class="muted">Peso: ${m.weight||"-"} kg · Cintura: ${m.waist||"-"} cm</div></div></div>`).join("")||"<p class='muted'>Nenhuma medida salva ainda.</p>"}
+
+function initSleep(){
+ const now=new Date(),h=now.getHours();
+ if(h>=3&&h<10&&!store.get("wake-"+todayKey()))store.set("wake-"+todayKey(),String(h).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0"));
+ const last=store.get("lastActivity",0);
+ $("#wakeInput").value=store.get("wake-"+todayKey(),"05:00");
+ $("#sleepInput").value=store.get("sleep-"+todayKey(),"22:00");
+ $("#sleepInfo").textContent="Acordou: "+$("#wakeInput").value+" · Dormiu: "+$("#sleepInput").value+(last?" · Última atividade registrada: "+new Date(last).toLocaleString("pt-BR"):"");
+}
+$("#saveSleep").onclick=()=>{store.set("wake-"+todayKey(),$("#wakeInput").value);store.set("sleep-"+todayKey(),$("#sleepInput").value);initSleep()};
+
+const now=new Date();
+$("#todayLine").textContent=now.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · Oração, treino, comida e foco.";
+const di=dayIndex(now<new Date("2027-01-01")?new Date("2027-01-01T12:00:00"):now);
+$("#morningPrayer").textContent=prayersM[di%prayersM.length];
+$("#nightPrayer").textContent=prayersN[di%prayersN.length];
+const reading=bibleFor(now<new Date("2027-01-01")?new Date("2027-01-01T12:00:00"):now);
+$("#bibleReading").textContent=reading;
+$("#bibleLink").href="https://www.bibliaonline.com.br/acf/"+encodeURIComponent(reading);
+$("#speakPrayer").onclick=()=>speak("Oração da manhã. "+$("#morningPrayer").textContent+" Leitura bíblica do dia: "+reading);
+renderSteps();renderWater();renderMenu(menuDate);renderWorkout();renderAlarms();renderMetrics();initSleep();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
