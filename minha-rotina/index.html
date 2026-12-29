@@ -75,22 +75,53 @@ details.card summary{font-size:20px;font-weight:800;cursor:pointer;padding:4px 0
 .shortcut svg{filter:drop-shadow(0 8px 8px rgba(0,0,0,.5))}
 .card{box-shadow:0 16px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
 @media(prefers-reduced-motion:reduce){.heartwrap,.heartwrap svg,.orbit,.orbit .chip,.ring{animation:none}}
+/* interativo: emojis, fotos, parallax */
+.scene{touch-action:pan-y;cursor:grab}.scene:active{cursor:grabbing}
+.scene .bgphoto{position:absolute;inset:-12%;background:url('https://images.pexels.com/photos/1266810/pexels-photo-1266810.jpeg?auto=compress&cs=tinysrgb&w=1000') center/cover;opacity:.5;animation:kenburns 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.16) translateY(-2%)}}
+.scene .shade{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,transparent 0,rgba(3,7,18,.35) 55%,rgba(3,7,18,.8) 100%)}
+.floatemo{position:absolute;font-size:26px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6));animation:floaty 3.6s ease-in-out infinite;will-change:transform;pointer-events:none}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+.emo{font-size:1.25em;line-height:1}
+.shortcut .emo{font-size:30px;animation:floaty 3.2s ease-in-out infinite}
+.photostrip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch}
+.photocard{scroll-snap-align:start;flex:0 0 76%;max-width:340px;border:0;padding:0;margin:0;border-radius:20px;overflow:hidden;position:relative;text-align:left;background:#1f2937;box-shadow:0 16px 30px rgba(0,0,0,.5);transition:transform .25s}
+.photocard img{width:100%;height:190px;object-fit:cover;display:block;animation:kenburns 14s ease-in-out infinite alternate}
+.photocard .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(3,7,18,.92));color:#fff;font-size:20px;font-weight:800}
+.photocard .cap small{display:block;font-size:15px;font-weight:600;color:#fecaca}
+.photocard:active{transform:scale(.97) rotate(-1deg)}
+.secphoto{width:100%;height:180px;object-fit:cover;border-radius:16px;display:block;margin:0 0 14px;animation:kenburns 16s ease-in-out infinite alternate}
+.reveal{opacity:0;transform:translateY(26px) scale(.98);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+.card{transition:transform .25s}
+nav button .emo{display:block;font-size:20px}
+@media(min-width:800px){.photocard{flex-basis:31%}}
+@media(prefers-reduced-motion:reduce){.scene .bgphoto,.floatemo,.shortcut .emo,.photocard img,.secphoto{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+
 @media(min-width:800px){h1{font-size:44px}main{padding:24px}.shortcuts{grid-template-columns:repeat(6,1fr)}.shortcut{min-height:132px}.shortcut svg{width:60px;height:60px}}
 </style>
 </head>
 <body>
-<header><h1>Minha Rotina</h1><p id="todayLine">Oração, treino, comida e foco — todo dia.</p></header>
+<header><h1>❤️ Minha Rotina</h1><p id="todayLine">Oração, treino, comida e foco — todo dia.</p></header>
 <main>
 <section id="hoje" class="active">
- <div class="scene" aria-hidden="true"><div class="floor"></div><div class="ring r1"></div><div class="ring r2"></div><div class="heartwrap"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="hg" cx="35%" cy="28%"><stop offset="0%" stop-color="#fca5a5"/><stop offset="45%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient></defs><path d="M50 88C18 64 8 46 8 30 8 15 19 6 31 6c9 0 16 5 19 12 3-7 10-12 19-12 12 0 23 9 23 24 0 16-10 34-42 58Z" fill="url(#hg)"/><ellipse cx="32" cy="26" rx="10" ry="6" fill="#fff" opacity=".45" transform="rotate(-24 32 26)"/></svg></div><div class="orbit"><span class="chip c1"><svg viewBox="0 0 64 64"><path d="M32 4C32 4 12 28 12 40a20 20 0 0 0 40 0C52 28 32 4 32 4Z" fill="#38bdf8"/></svg></span><span class="chip c2"><svg viewBox="0 0 64 64"><rect x="4" y="24" width="8" height="16" rx="2" fill="#f9fafb"/><rect x="13" y="18" width="8" height="28" rx="2" fill="#dc2626"/><rect x="43" y="18" width="8" height="28" rx="2" fill="#dc2626"/><rect x="52" y="24" width="8" height="16" rx="2" fill="#f9fafb"/><rect x="21" y="29" width="22" height="6" fill="#fbbf24"/></svg></span><span class="chip c3"><svg viewBox="0 0 64 64"><path d="M14 8h32a6 6 0 0 1 6 6v42H20a6 6 0 0 1-6-6Z" fill="#b45309"/><path d="M33 18v18M25 25h16" stroke="#fff7ed" stroke-width="5" stroke-linecap="round"/></svg></span></div><div class="scenelabel">Coração, fé e constância</div></div>
+ <div class="scene" id="scene" aria-label="Cena animada: arraste para girar o coração"><div class="bgphoto"></div><div class="shade"></div><div class="floor"></div><span class="floatemo" style="left:6%;top:14%">💧</span><span class="floatemo" style="right:7%;top:10%;animation-delay:.7s">🏋️</span><span class="floatemo" style="left:10%;bottom:18%;animation-delay:1.2s">📖</span><span class="floatemo" style="right:11%;bottom:16%;animation-delay:1.7s">🙏</span><span class="floatemo" style="left:44%;top:6%;animation-delay:.4s">❤️</span><div class="ring r1"></div><div class="ring r2"></div><div class="heartwrap"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="hg" cx="35%" cy="28%"><stop offset="0%" stop-color="#fca5a5"/><stop offset="45%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient></defs><path d="M50 88C18 64 8 46 8 30 8 15 19 6 31 6c9 0 16 5 19 12 3-7 10-12 19-12 12 0 23 9 23 24 0 16-10 34-42 58Z" fill="url(#hg)"/><ellipse cx="32" cy="26" rx="10" ry="6" fill="#fff" opacity=".45" transform="rotate(-24 32 26)"/></svg></div><div class="orbit"><span class="chip c1"><svg viewBox="0 0 64 64"><path d="M32 4C32 4 12 28 12 40a20 20 0 0 0 40 0C52 28 32 4 32 4Z" fill="#38bdf8"/></svg></span><span class="chip c2"><svg viewBox="0 0 64 64"><rect x="4" y="24" width="8" height="16" rx="2" fill="#f9fafb"/><rect x="13" y="18" width="8" height="28" rx="2" fill="#dc2626"/><rect x="43" y="18" width="8" height="28" rx="2" fill="#dc2626"/><rect x="52" y="24" width="8" height="16" rx="2" fill="#f9fafb"/><rect x="21" y="29" width="22" height="6" fill="#fbbf24"/></svg></span><span class="chip c3"><svg viewBox="0 0 64 64"><path d="M14 8h32a6 6 0 0 1 6 6v42H20a6 6 0 0 1-6-6Z" fill="#b45309"/><path d="M33 18v18M25 25h16" stroke="#fff7ed" stroke-width="5" stroke-linecap="round"/></svg></span></div><div class="scenelabel">❤️ Coração, fé e constância · arraste 👆</div></div>
  <div class="shortcuts" aria-label="Atalhos rápidos">
-  <button class="shortcut water" id="waterShortcut"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C32 4 12 28 12 40a20 20 0 0 0 40 0C52 28 32 4 32 4Z" fill="#38bdf8"/><path d="M22 42a10 10 0 0 0 8 10" stroke="#e0f2fe" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span class="lab">Água</span><span class="sub"><span id="waterCount">0</span>/8 copos · tocar soma</span></button>
-  <button class="shortcut train" data-goto="treino"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="24" width="8" height="16" rx="2" fill="#f9fafb"/><rect x="13" y="18" width="8" height="28" rx="2" fill="#dc2626"/><rect x="43" y="18" width="8" height="28" rx="2" fill="#dc2626"/><rect x="52" y="24" width="8" height="16" rx="2" fill="#f9fafb"/><rect x="21" y="29" width="22" height="6" fill="#fbbf24"/></svg><span class="lab">Treino</span><span class="sub" id="trainSub">treino de hoje</span></button>
-  <button class="shortcut bible" data-goto="oracao"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 8h32a6 6 0 0 1 6 6v42H20a6 6 0 0 1-6-6Z" fill="#b45309"/><path d="M14 50a6 6 0 0 1 6-6h32" stroke="#fde68a" stroke-width="4" fill="none"/><path d="M33 18v18M25 25h16" stroke="#fff7ed" stroke-width="5" stroke-linecap="round"/></svg><span class="lab">Bíblia</span><span class="sub" id="bibleSub">leitura do dia</span></button>
-  <button class="shortcut" data-goto="oracao"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="11" fill="#fbbf24"/><path d="M32 6v6M12 26H6M58 26h-6M18 12l4 4M46 12l-4 4" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/><path d="M10 52c7-7 15-10 22-10s15 3 22 10" stroke="#f9fafb" stroke-width="6" fill="none" stroke-linecap="round"/></svg><span class="lab">Oração</span><span class="sub">manhã e noite</span></button>
-  <button class="shortcut" data-goto="comida"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" fill="#f9fafb"/><circle cx="32" cy="34" r="14" fill="#dc2626"/><circle cx="27" cy="30" r="4" fill="#fbbf24"/><circle cx="38" cy="38" r="4" fill="#22c55e"/><path d="M14 12v14M10 12v8a4 4 0 0 0 8 0v-8" stroke="#e5e7eb" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span class="lab">Comida</span><span class="sub">pratos do dia</span></button>
-  <button class="shortcut" data-goto="alarmes"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10a16 16 0 0 1 16 16c0 12 4 16 4 16H12s4-4 4-16a16 16 0 0 1 16-16Z" fill="#fbbf24"/><circle cx="32" cy="50" r="6" fill="#dc2626"/><path d="M32 4v6" stroke="#f9fafb" stroke-width="5" stroke-linecap="round"/></svg><span class="lab">Alarmes</span><span class="sub">com fala</span></button>
+  <button class="shortcut water" id="waterShortcut"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C32 4 12 28 12 40a20 20 0 0 0 40 0C52 28 32 4 32 4Z" fill="#38bdf8"/><path d="M22 42a10 10 0 0 0 8 10" stroke="#e0f2fe" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span class="emo" aria-hidden="true">💧</span><span class="lab">Água</span><span class="sub"><span id="waterCount">0</span>/8 copos · tocar soma</span></button>
+  <button class="shortcut train" data-goto="treino"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="24" width="8" height="16" rx="2" fill="#f9fafb"/><rect x="13" y="18" width="8" height="28" rx="2" fill="#dc2626"/><rect x="43" y="18" width="8" height="28" rx="2" fill="#dc2626"/><rect x="52" y="24" width="8" height="16" rx="2" fill="#f9fafb"/><rect x="21" y="29" width="22" height="6" fill="#fbbf24"/></svg><span class="emo" aria-hidden="true">🏋️</span><span class="lab">Treino</span><span class="sub" id="trainSub">treino de hoje</span></button>
+  <button class="shortcut bible" data-goto="oracao"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 8h32a6 6 0 0 1 6 6v42H20a6 6 0 0 1-6-6Z" fill="#b45309"/><path d="M14 50a6 6 0 0 1 6-6h32" stroke="#fde68a" stroke-width="4" fill="none"/><path d="M33 18v18M25 25h16" stroke="#fff7ed" stroke-width="5" stroke-linecap="round"/></svg><span class="emo" aria-hidden="true">📖</span><span class="lab">Bíblia</span><span class="sub" id="bibleSub">leitura do dia</span></button>
+  <button class="shortcut" data-goto="oracao"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="11" fill="#fbbf24"/><path d="M32 6v6M12 26H6M58 26h-6M18 12l4 4M46 12l-4 4" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/><path d="M10 52c7-7 15-10 22-10s15 3 22 10" stroke="#f9fafb" stroke-width="6" fill="none" stroke-linecap="round"/></svg><span class="emo" aria-hidden="true">🙏</span><span class="lab">Oração</span><span class="sub">manhã e noite</span></button>
+  <button class="shortcut" data-goto="comida"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" fill="#f9fafb"/><circle cx="32" cy="34" r="14" fill="#dc2626"/><circle cx="27" cy="30" r="4" fill="#fbbf24"/><circle cx="38" cy="38" r="4" fill="#22c55e"/><path d="M14 12v14M10 12v8a4 4 0 0 0 8 0v-8" stroke="#e5e7eb" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span class="emo" aria-hidden="true">🥗</span><span class="lab">Comida</span><span class="sub">pratos do dia</span></button>
+  <button class="shortcut" data-goto="alarmes"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10a16 16 0 0 1 16 16c0 12 4 16 4 16H12s4-4 4-16a16 16 0 0 1 16-16Z" fill="#fbbf24"/><circle cx="32" cy="50" r="6" fill="#dc2626"/><path d="M32 4v6" stroke="#f9fafb" stroke-width="5" stroke-linecap="round"/></svg><span class="emo" aria-hidden="true">⏰</span><span class="lab">Alarmes</span><span class="sub">com fala</span></button>
  </div>
+ <div class="photostrip" aria-label="Fotos da rotina — arraste para o lado">
+  <button class="photocard" data-goto="treino"><img loading="lazy" alt="Treino em casa" src="https://images.pexels.com/photos/6193550/pexels-photo-6193550.jpeg?auto=compress&cs=tinysrgb&w=800"><span class="cap">🏋️ Treino em casa<small>força, cardio e mobilidade</small></span></button>
+  <button class="photocard" data-goto="comida"><img loading="lazy" alt="Comida saudável" src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800"><span class="cap">🥗 Comida saudável<small>sem carne de porco</small></span></button>
+  <button class="photocard" data-goto="oracao"><img loading="lazy" alt="Bíblia aberta" src="https://images.pexels.com/photos/8383423/pexels-photo-8383423.jpeg?auto=compress&cs=tinysrgb&w=800"><span class="cap">📖 Leitura bíblica<small>um capítulo por dia</small></span></button>
+  <button class="photocard" id="waterPhoto"><img loading="lazy" alt="Copo de água" src="https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=800"><span class="cap">💧 Beber água<small>tocar soma um copo</small></span></button>
+  <button class="photocard" data-goto="oracao"><img loading="lazy" alt="Nascer do sol" src="https://images.pexels.com/photos/1266810/pexels-photo-1266810.jpeg?auto=compress&cs=tinysrgb&w=800"><span class="cap">🌅 Acordar às 05:00<small>oração e gratidão</small></span></button>
+ </div>
+ <p class="muted" style="margin:0 2px 6px">👉 Arraste as fotos para o lado e toque para abrir. Fotos: Pexels (licença gratuita).</p>
  <div class="nextbar" id="nextAction"></div>
  <div class="quickrow">
   <button id="installBtn">Instalar no celular</button>
@@ -98,7 +129,7 @@ details.card summary{font-size:20px;font-weight:800;cursor:pointer;padding:4px 0
   <button class="ghost" id="icsBtn">Baixar alarmes</button>
  </div>
  <p class="muted" id="installHelp">Para virar app no celular: toque em Instalar no celular. Se não abrir, use os três pontinhos do navegador e toque em “Adicionar à tela inicial” ou “Instalar app”. Depois abre em tela cheia pelo ícone, igual aplicativo.</p>
- <div class="card"><h2>Rotina de hoje</h2><div id="steps"></div>
+ <div class="card"><h2>📋 Rotina de hoje</h2><div id="steps"></div>
  <p><button class="ghost" id="waterReset">Zerar água do dia</button></p></div>
  <details class="card"><summary>Sono detectado</summary>
  <p id="sleepInfo"></p>
@@ -109,7 +140,7 @@ details.card summary{font-size:20px;font-weight:800;cursor:pointer;padding:4px 0
 </section>
 
 <section id="oracao">
- <div class="card"><h2>Momento de oração</h2>
+ <div class="card"><img class="secphoto" loading="lazy" alt="Bíblia aberta para leitura" src="https://images.pexels.com/photos/8383423/pexels-photo-8383423.jpeg?auto=compress&cs=tinysrgb&w=900"><h2>🙏 Momento de oração</h2>
  <h3>05:05 — Oração da manhã</h3><p id="morningPrayer"></p>
  <h3>05:08 — Leitura bíblica do dia</h3><p class="big" id="bibleReading"></p>
  <p><a class="btn alt" id="bibleLink" target="_blank" rel="noopener">Abrir a Bíblia online</a></p>
@@ -118,16 +149,16 @@ details.card summary{font-size:20px;font-weight:800;cursor:pointer;padding:4px 0
 </section>
 
 <section id="treino">
- <div class="card"><h2>Treino em casa</h2><div class="doll" aria-hidden="true"><div class="head"></div><div class="arm l"></div><div class="arm r"></div><div class="body"></div></div>
+ <div class="card"><img class="secphoto" loading="lazy" alt="Treino em casa" src="https://images.pexels.com/photos/6193550/pexels-photo-6193550.jpeg?auto=compress&cs=tinysrgb&w=900"><h2>🏋️ Treino em casa</h2><div class="doll" aria-hidden="true"><div class="head"></div><div class="arm l"></div><div class="arm r"></div><div class="body"></div></div>
  <p class="big" id="todayWorkout"></p><div id="workoutTypes"></div>
  <h3>Cronômetro</h3><p class="big" id="timer">00:30</p>
  <button data-timer="30">30 segundos</button><button data-timer="60">1 minuto</button><button class="ghost" id="timerStop">Parar</button></div>
- <div class="card"><h2>Vídeos reais de treino</h2><div class="grid" id="videos"></div>
+ <div class="card"><h2>🎬 Vídeos reais de treino</h2><div class="grid" id="videos"></div>
  <p class="muted">Pare se sentir dor, tontura ou falta de ar. Treino não substitui orientação de profissional de saúde.</p></div>
 </section>
 
 <section id="comida">
- <div class="card"><h2>Comida do dia</h2><p class="muted">Cardápio de 1º de janeiro a 30 de abril de 2027, sem carne de porco. Café da manhã, lanches, almoço, jantar e ceia mudam todo dia.</p>
+ <div class="card"><img class="secphoto" loading="lazy" alt="Prato saudável" src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=900"><h2>🥗 Comida do dia</h2><p class="muted">Cardápio de 1º de janeiro a 30 de abril de 2027, sem carne de porco. Café da manhã, lanches, almoço, jantar e ceia mudam todo dia.</p>
  <p><button id="prevDay" class="ghost">Dia anterior</button><button id="nextDay">Próximo dia</button>
  <input type="date" id="menuDate" min="2027-01-01" max="2027-04-30"></p>
  <h3 id="menuTitle"></h3><div id="menu"></div></div>
@@ -135,7 +166,7 @@ details.card summary{font-size:20px;font-weight:800;cursor:pointer;padding:4px 0
 </section>
 
 <section id="alarmes">
- <div class="card"><h2>Alarmes com fala</h2>
+ <div class="card"><h2>⏰ Alarmes com fala</h2>
  <p>Ative e deixe o app aberto ou instalado. No horário, ele apita, vibra, mostra a tela do alarme e fala o que deve ser feito.</p>
  <button id="alarmToggle">Ativar alarmes com fala</button>
  <button class="alt" id="alarmTest">Testar alarme agora</button>
@@ -147,7 +178,7 @@ details.card summary{font-size:20px;font-weight:800;cursor:pointer;padding:4px 0
 </section>
 
 <section id="meta">
- <div class="card"><h2>Meta janeiro a abril de 2027</h2>
+ <div class="card"><h2>🎯 Meta janeiro a abril de 2027</h2>
  <p>Perder gordura e ganhar massa ao mesmo tempo é recomposição corporal. Perder até 10 kg de gordura em 4 meses é meta forte e possível com constância; ganhar 10 kg de músculo puro no mesmo período é mais do que o corpo costuma construir. Sem promessa garantida: o plano é constância, proteína, treino progressivo, sono e água.</p>
  <p><label>Peso (kg) <input type="number" step="0.1" id="weight"></label>
  <label>Cintura (cm) <input type="number" step="0.1" id="waist"></label>
@@ -160,7 +191,7 @@ details.card summary{font-size:20px;font-weight:800;cursor:pointer;padding:4px 0
 </main>
 
 <nav id="menu">
- <button data-tab="hoje" class="active">Hoje</button><button data-tab="oracao">Oração</button><button data-tab="treino">Treino</button><button data-tab="comida">Comida</button><button data-tab="alarmes">Alarmes</button><button data-tab="meta">Meta</button>
+ <button data-tab="hoje" class="active"><span class="emo">🏠</span>Hoje</button><button data-tab="oracao"><span class="emo">🙏</span>Oração</button><button data-tab="treino"><span class="emo">🏋️</span>Treino</button><button data-tab="comida"><span class="emo">🥗</span>Comida</button><button data-tab="alarmes"><span class="emo">⏰</span>Alarmes</button><button data-tab="meta"><span class="emo">🎯</span>Meta</button>
 </nav>
 
 <div id="alarmOverlay"><div class="alarmBox"><p class="big">Alarme da rotina</p><h2 id="alarmTitle"></h2><p id="alarmText"></p>
@@ -214,7 +245,7 @@ function renderSteps(){
  $$("[data-step]").forEach(b=>b.onclick=()=>{const d=store.get("done-"+todayKey(),{});d[b.dataset.step]=!d[b.dataset.step];store.set("done-"+todayKey(),d);renderSteps()});
  const now=new Date(),hm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
  const next=steps.find(s=>s[0]>=hm)||steps[0];
- $("#nextAction").textContent="Próxima ação: "+next[0]+" — "+next[1];
+ $("#nextAction").textContent="👉 Próxima ação: "+next[0]+" — "+next[1];
 }
 function renderWater(){const n=store.get("water-"+todayKey(),0);$("#waterCount").textContent=n;}
 function renderMenu(date){
@@ -343,6 +374,34 @@ $("#bibleReading").textContent=reading;$("#bibleSub").textContent=reading;
 $("#bibleLink").href="https://www.bibliaonline.com.br/acf/"+encodeURIComponent(reading);
 $("#speakPrayer").onclick=()=>speak("Oração da manhã. "+$("#morningPrayer").textContent+" Leitura bíblica do dia: "+reading);
 renderSteps();renderWater();renderMenu(menuDate);renderWorkout();renderAlarms();renderMetrics();initSleep();
+
+// --- movimentação interativa ---
+(function(){
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const scene=$("#scene");
+ if(scene&&!reduced){
+  let dragging=false,startX=0,rot=0;
+  const apply=()=>{const hw=scene.querySelector(".heartwrap");if(hw){hw.style.animation="none";hw.style.transform=`rotateY(${rot}deg) rotateX(6deg)`}
+   const bg=scene.querySelector(".bgphoto");if(bg)bg.style.translate=`${rot/6}px 0`;
+   scene.querySelectorAll(".floatemo").forEach((e,i)=>e.style.translate=`${rot/(4+i)}px ${-Math.abs(rot)/8}px`)};
+  scene.addEventListener("pointerdown",e=>{dragging=true;startX=e.clientX;scene.setPointerCapture(e.pointerId)});
+  scene.addEventListener("pointermove",e=>{if(!dragging)return;rot=Math.max(-70,Math.min(70,(e.clientX-startX)/2.2));apply()});
+  const end=()=>{dragging=false;const back=setInterval(()=>{rot*=0.82;apply();if(Math.abs(rot)<1){rot=0;const hw=scene.querySelector(".heartwrap");if(hw){hw.style.animation="";hw.style.transform=""}clearInterval(back)}},30)};
+  scene.addEventListener("pointerup",end);scene.addEventListener("pointercancel",end);
+  addEventListener("deviceorientation",e=>{if(e.gamma==null||dragging)return;rot=Math.max(-45,Math.min(45,e.gamma));apply()});
+  // parallax na rolagem
+  addEventListener("scroll",()=>{const y=scrollY;const bg=scene.querySelector(".bgphoto");if(bg)bg.style.transform=`translateY(${y*0.18}px) scale(1.08)`},{passive:true});
+ }
+ // cartões que inclinam ao tocar/passar
+ if(!reduced)$$(".shortcut,.photocard,.card").forEach(el=>{
+  el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*8}deg) translateY(-2px)`});
+  el.addEventListener("pointerleave",()=>el.style.transform="");
+ });
+ // entrada animada das seções/cartões
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+ $$(".card,.photocard,.shortcut,.nextbar").forEach(el=>{el.classList.add("reveal");io.observe(el)});
+ const wp=$("#waterPhoto");if(wp)wp.onclick=()=>{store.set("water-"+todayKey(),store.get("water-"+todayKey(),0)+1);renderWater();if(navigator.vibrate)navigator.vibrate(60);wp.querySelector(".cap small").textContent="💧 "+store.get("water-"+todayKey(),0)+"/8 copos hoje"};
+})();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
