@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Minha Rotina</title>
-<meta name="description" content="Rotina diária com oração, leitura bíblica, treino em casa, comida sem carne de porco e alarmes com fala.">
+<meta name="description" content="Rotina diária com oração, leitura bíblica, treino em casa, comida sem carne de porco, estudos para o concurso INSS, cursos grátis, notícias rápidas e alarmes com fala.">
 <meta name="theme-color" content="#7f1d1d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -98,6 +98,43 @@ nav button .emo{display:block;font-size:20px}
 @media(min-width:800px){.photocard{flex-basis:31%}}
 @media(prefers-reduced-motion:reduce){.scene .bgphoto,.floatemo,.shortcut .emo,.photocard img,.secphoto{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 
+
+/* gigante: efeitos agua/treino/estudo/noticias */
+nav{grid-template-columns:repeat(8,1fr)}nav button{font-size:13px;padding:10px 1px}nav button .emo{font-size:19px}
+.fx{position:fixed;inset:0;z-index:120;pointer-events:none;overflow:hidden;display:none}
+.fx.show{display:block}
+.fx .fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,rgba(125,211,252,.75),rgba(2,132,199,.92));transition:height 1.4s cubic-bezier(.2,.8,.2,1)}
+.fx.show .fill{height:72%}
+.fx .wave{position:absolute;left:-10%;width:120%;height:70px;bottom:calc(72% - 34px);background:radial-gradient(circle at 25px -12px,transparent 34px,rgba(186,230,253,.9) 35px);background-size:70px 70px;animation:wavemove 1.1s linear infinite;opacity:0;transition:opacity .5s .5s}
+.fx.show .wave{opacity:1}
+@keyframes wavemove{to{transform:translateX(70px)}}
+.drop{position:absolute;top:-40px;font-size:34px;animation:dropfall 1.5s ease-in forwards}
+@keyframes dropfall{to{transform:translateY(105vh) rotate(24deg);opacity:.2}}
+.bubble{position:absolute;bottom:-30px;border-radius:50%;border:3px solid rgba(255,255,255,.85);background:rgba(186,230,253,.35);animation:bubrise 2.2s ease-in forwards}
+@keyframes bubrise{to{transform:translateY(-92vh);opacity:0}}
+.fxmsg{position:absolute;left:50%;top:16%;transform:translate(-50%,-50%) scale(.7);font-size:42px;font-weight:900;text-align:center;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.7);opacity:0;transition:.45s;width:92%}
+.fx.show .fxmsg{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.confetti{position:absolute;top:-30px;width:14px;height:22px;border-radius:4px;animation:confall 2.4s ease-in forwards}
+@keyframes confall{to{transform:translateY(108vh) rotate(720deg);opacity:.15}}
+.energy{position:absolute;left:50%;top:52%;width:190px;height:190px;margin:-95px;border-radius:50%;border:10px solid rgba(250,204,21,.9);box-shadow:0 0 70px #facc15,inset 0 0 60px rgba(220,38,38,.8);animation:energypulse .55s ease-in-out infinite alternate}
+@keyframes energypulse{from{transform:scale(.86) rotate(-4deg)}to{transform:scale(1.12) rotate(4deg)}}
+.bigdoll{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:110px;animation:jumpdoll .5s ease-in-out infinite alternate;filter:drop-shadow(0 18px 18px rgba(0,0,0,.6))}
+@keyframes jumpdoll{from{transform:translate(-50%,-42%) rotate(-5deg)}to{transform:translate(-50%,-62%) rotate(5deg)}}
+.ticker{overflow:hidden;background:#7f1d1d;border-radius:14px;padding:12px 0;margin:12px 0;white-space:nowrap}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 22s linear infinite;font-weight:800;font-size:18px}
+@keyframes tick{to{transform:translateX(-100%)}}
+.studybar{height:22px;background:#374151;border-radius:99px;overflow:hidden}.studybar div{height:100%;width:0;background:linear-gradient(90deg,#facc15,#dc2626,#38bdf8);background-size:200% 100%;animation:shimmer 2s linear infinite;transition:width .8s}
+@keyframes shimmer{to{background-position:200% 0}}
+.linkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.linkcard{display:block;background:#111827;border:2px solid #374151;border-radius:18px;padding:16px;color:#fff;text-decoration:none;transition:transform .2s,border-color .2s}
+.linkcard:hover{transform:translateY(-4px) rotate(-.6deg);border-color:#facc15}
+.linkcard strong{font-size:20px}.linkcard small{display:block;color:#d1d5db;font-size:15px;margin-top:6px;line-height:1.4}
+.subject{display:flex;gap:12px;align-items:center;background:#111827;border:1px solid #374151;border-radius:16px;padding:14px;margin:10px 0}
+.subject .pct{font-size:24px;font-weight:900;color:#facc15;min-width:76px;text-align:center}
+section.active{animation:secin .55s cubic-bezier(.2,.9,.25,1)}
+@keyframes secin{from{opacity:0;transform:translateY(34px) scale(.985)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fx .wave,.drop,.bubble,.confetti,.energy,.bigdoll,.ticker span,.studybar div{animation:none}section.active{animation:none}}
+
 @media(min-width:800px){h1{font-size:44px}main{padding:24px}.shortcuts{grid-template-columns:repeat(6,1fr)}.shortcut{min-height:132px}.shortcut svg{width:60px;height:60px}}
 </style>
 </head>
@@ -110,8 +147,8 @@ nav button .emo{display:block;font-size:20px}
   <button class="shortcut water" id="waterShortcut"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C32 4 12 28 12 40a20 20 0 0 0 40 0C52 28 32 4 32 4Z" fill="#38bdf8"/><path d="M22 42a10 10 0 0 0 8 10" stroke="#e0f2fe" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span class="emo" aria-hidden="true">💧</span><span class="lab">Água</span><span class="sub"><span id="waterCount">0</span>/8 copos · tocar soma</span></button>
   <button class="shortcut train" data-goto="treino"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="24" width="8" height="16" rx="2" fill="#f9fafb"/><rect x="13" y="18" width="8" height="28" rx="2" fill="#dc2626"/><rect x="43" y="18" width="8" height="28" rx="2" fill="#dc2626"/><rect x="52" y="24" width="8" height="16" rx="2" fill="#f9fafb"/><rect x="21" y="29" width="22" height="6" fill="#fbbf24"/></svg><span class="emo" aria-hidden="true">🏋️</span><span class="lab">Treino</span><span class="sub" id="trainSub">treino de hoje</span></button>
   <button class="shortcut bible" data-goto="oracao"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 8h32a6 6 0 0 1 6 6v42H20a6 6 0 0 1-6-6Z" fill="#b45309"/><path d="M14 50a6 6 0 0 1 6-6h32" stroke="#fde68a" stroke-width="4" fill="none"/><path d="M33 18v18M25 25h16" stroke="#fff7ed" stroke-width="5" stroke-linecap="round"/></svg><span class="emo" aria-hidden="true">📖</span><span class="lab">Bíblia</span><span class="sub" id="bibleSub">leitura do dia</span></button>
-  <button class="shortcut" data-goto="oracao"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="11" fill="#fbbf24"/><path d="M32 6v6M12 26H6M58 26h-6M18 12l4 4M46 12l-4 4" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/><path d="M10 52c7-7 15-10 22-10s15 3 22 10" stroke="#f9fafb" stroke-width="6" fill="none" stroke-linecap="round"/></svg><span class="emo" aria-hidden="true">🙏</span><span class="lab">Oração</span><span class="sub">manhã e noite</span></button>
-  <button class="shortcut" data-goto="comida"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" fill="#f9fafb"/><circle cx="32" cy="34" r="14" fill="#dc2626"/><circle cx="27" cy="30" r="4" fill="#fbbf24"/><circle cx="38" cy="38" r="4" fill="#22c55e"/><path d="M14 12v14M10 12v8a4 4 0 0 0 8 0v-8" stroke="#e5e7eb" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span class="emo" aria-hidden="true">🥗</span><span class="lab">Comida</span><span class="sub">pratos do dia</span></button>
+  <button class="shortcut" data-goto="estudos" style="border-color:#b45309"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14c8-4 16-4 24 2 8-6 16-6 24-2v36c-8-4-16-4-24 2-8-6-16-6-24-2Z" fill="#f9fafb"/><path d="M32 16v36" stroke="#dc2626" stroke-width="4"/><path d="M14 24c5-2 9-2 13 0M37 24c5-2 9-2 13 0M14 34c5-2 9-2 13 0M37 34c5-2 9-2 13 0" stroke="#374151" stroke-width="3" stroke-linecap="round"/></svg><span class="emo" aria-hidden="true">🎓</span><span class="lab">Estudos</span><span class="sub">INSS + cursos grátis</span></button>
+  <button class="shortcut" data-goto="noticias" style="border-color:#0369a1"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="42" height="44" rx="4" fill="#f9fafb"/><path d="M50 20h6v28a6 6 0 0 1-6 6" fill="#d1d5db"/><rect x="14" y="16" width="20" height="12" fill="#dc2626"/><path d="M14 36h30M14 44h30M38 16h6M38 23h6" stroke="#374151" stroke-width="4" stroke-linecap="round"/></svg><span class="emo" aria-hidden="true">📰</span><span class="lab">Notícias</span><span class="sub">rápidas do dia</span></button>
   <button class="shortcut" data-goto="alarmes"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10a16 16 0 0 1 16 16c0 12 4 16 4 16H12s4-4 4-16a16 16 0 0 1 16-16Z" fill="#fbbf24"/><circle cx="32" cy="50" r="6" fill="#dc2626"/><path d="M32 4v6" stroke="#f9fafb" stroke-width="5" stroke-linecap="round"/></svg><span class="emo" aria-hidden="true">⏰</span><span class="lab">Alarmes</span><span class="sub">com fala</span></button>
  </div>
  <div class="photostrip" aria-label="Fotos da rotina — arraste para o lado">
@@ -120,6 +157,8 @@ nav button .emo{display:block;font-size:20px}
   <button class="photocard" data-goto="oracao"><img loading="lazy" alt="Bíblia aberta" src="https://images.pexels.com/photos/8383423/pexels-photo-8383423.jpeg?auto=compress&cs=tinysrgb&w=800"><span class="cap">📖 Leitura bíblica<small>um capítulo por dia</small></span></button>
   <button class="photocard" id="waterPhoto"><img loading="lazy" alt="Copo de água" src="https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=800"><span class="cap">💧 Beber água<small>tocar soma um copo</small></span></button>
   <button class="photocard" data-goto="oracao"><img loading="lazy" alt="Nascer do sol" src="https://images.pexels.com/photos/1266810/pexels-photo-1266810.jpeg?auto=compress&cs=tinysrgb&w=800"><span class="cap">🌅 Acordar às 05:00<small>oração e gratidão</small></span></button>
+  <button class="photocard" data-goto="estudos"><img loading="lazy" alt="Estudos para concurso" src="https://images.pexels.com/photos/590590/pexels-photo-590590.jpeg?auto=compress&cs=tinysrgb&w=800"><span class="cap">🎓 Estudos INSS<small>plano diário + cursos grátis</small></span></button>
+  <button class="photocard" data-goto="noticias"><img loading="lazy" alt="Notícias do dia" src="https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=800"><span class="cap">📰 Notícias rápidas<small>Brasil, INSS e concursos</small></span></button>
  </div>
  <p class="muted" style="margin:0 2px 6px">👉 Arraste as fotos para o lado e toque para abrir. Fotos: Pexels (licença gratuita).</p>
  <div class="nextbar" id="nextAction"></div>
@@ -152,7 +191,7 @@ nav button .emo{display:block;font-size:20px}
  <div class="card"><img class="secphoto" loading="lazy" alt="Treino em casa" src="https://images.pexels.com/photos/6193550/pexels-photo-6193550.jpeg?auto=compress&cs=tinysrgb&w=900"><h2>🏋️ Treino em casa</h2><div class="doll" aria-hidden="true"><div class="head"></div><div class="arm l"></div><div class="arm r"></div><div class="body"></div></div>
  <p class="big" id="todayWorkout"></p><div id="workoutTypes"></div>
  <h3>Cronômetro</h3><p class="big" id="timer">00:30</p>
- <button data-timer="30">30 segundos</button><button data-timer="60">1 minuto</button><button class="ghost" id="timerStop">Parar</button></div>
+ <p><button id="trainDone">🔥 Comecei / terminei o treino</button></p><button data-timer="30">30 segundos</button><button data-timer="60">1 minuto</button><button class="ghost" id="timerStop">Parar</button></div>
  <div class="card"><h2>🎬 Vídeos reais de treino</h2><div class="grid" id="videos"></div>
  <p class="muted">Pare se sentir dor, tontura ou falta de ar. Treino não substitui orientação de profissional de saúde.</p></div>
 </section>
@@ -163,6 +202,68 @@ nav button .emo{display:block;font-size:20px}
  <input type="date" id="menuDate" min="2027-01-01" max="2027-04-30"></p>
  <h3 id="menuTitle"></h3><div id="menu"></div></div>
  <div class="card"><h2>Lista de compras base</h2><p>Ovos, frango, carne bovina magra, peixe, arroz, feijão, aveia, tapioca, batata-doce, mandioca, frutas, verduras, iogurte natural, leite, queijo branco, castanhas e azeite.</p></div>
+</section>
+
+
+<section id="estudos">
+ <div class="card"><img class="secphoto" loading="lazy" alt="Livros de estudo" src="https://images.pexels.com/photos/590590/pexels-photo-590590.jpeg?auto=compress&cs=tinysrgb&w=900">
+ <h2>🎓 Estudos — concurso INSS</h2>
+ <p class="big" id="studyToday"></p>
+ <div class="studybar"><div id="studyProgress"></div></div>
+ <p id="studyStreak"></p>
+ <div id="studyGoals"></div>
+ <p><button id="studyDoneBtn">⭐ Marcar estudo de hoje feito</button> <button class="alt" id="studySpeak">Ouvir o plano de hoje</button></p></div>
+
+ <div class="card"><h2>⏰ Seu bloco de estudo</h2>
+ <p>Você chega em casa às <strong>18:20</strong> e dorme às <strong>22:00</strong>. Bloco real de dia de semana:</p>
+ <div class="step"><div class="time">18:40</div><div style="flex:1"><strong>Jantar</strong><div class="muted">Prato do dia, sem celular na mesa.</div></div></div>
+ <div class="step"><div class="time">19:10</div><div style="flex:1"><strong>Estudo INSS — 50 min</strong><div class="muted">Matéria principal do dia (abaixo).</div></div></div>
+ <div class="step"><div class="time">20:00</div><div style="flex:1"><strong>Pausa + água — 10 min</strong><div class="muted">Levanta, alonga, bebe água. 💧</div></div></div>
+ <div class="step"><div class="time">20:10</div><div style="flex:1"><strong>Questões + revisão — 40 min</strong><div class="muted">20 questões da matéria e revisão dos erros.</div></div></div>
+ <div class="step"><div class="time">21:30</div><div style="flex:1"><strong>Oração da noite 🙏</strong><div class="muted">Depois, preparar para dormir às 22:00.</div></div></div>
+ <p><strong>Fim de semana:</strong> sábado de manhã, simulado de 120 itens estilo Cebraspe (certo/errado) ou revisão da semana; domingo, descanso e leitura leve de atualidades.</p></div>
+
+ <div class="card"><h2>📚 O que cai de verdade</h2>
+ <p><strong>Situação real (conferida em 29/12/2026):</strong> ainda <strong>não há edital aberto nem autorização</strong> para novo concurso do INSS. Existe pedido de 10 mil vagas (8.501 de Técnico e 1.499 de Analista) ligado ao orçamento de 2027, e o governo sinalizou autorização em 2027 com prioridade para nível superior — o Técnico pode ficar de fora. Cuidado com páginas falsas de “inscrição INSS 2026”: os números são do concurso de 2022.</p>
+ <p>Por isso o plano usa o <strong>último edital real</strong>: Edital nº 1-INSS/2022, banca Cebraspe, Técnico do Seguro Social (nível médio), 1.000 vagas, prova de 120 itens certo/errado — erro anula acerto. Como você tem formação superior em Análise e Desenvolvimento de Sistemas, fique de olho também no cargo de Analista quando sair edital.</p>
+ <div id="subjects"></div>
+ <p class="muted">Itens contados na prova aplicada em 27/11/2022. O próximo edital pode mudar matérias, banca e pesos — quando sair, o plano se ajusta pelo edital oficial.</p></div>
+
+ <div class="card"><h2>🗓️ Plano da semana</h2><div id="weekPlan"></div></div>
+
+ <div class="card"><h2>🎁 Cursos grátis com links</h2>
+ <p class="muted">Plataformas reais e gratuitas. Confira sempre no site oficial se o certificado continua grátis antes de se inscrever. Ninguém pode prometer aprovação garantida — o que aprova é constância + questões.</p>
+ <div class="linkgrid">
+  <a class="linkcard" target="_blank" rel="noopener" href="https://www.escolavirtual.gov.br/catalogo"><strong>🏛️ Escola Virtual de Governo (EV.G)</strong><small>Enap/gov.br — cursos grátis com certificado: ética, atendimento, gestão pública, dados e TI.</small></a>
+  <a class="linkcard" target="_blank" rel="noopener" href="https://www.ev.org.br/"><strong>💻 Fundação Bradesco — Escola Virtual</strong><small>Grátis com certificado: informática, Excel, Word, IA, finanças e carreira.</small></a>
+  <a class="linkcard" target="_blank" rel="noopener" href="https://educacao-executiva.fgv.br/cursos/gratuitos"><strong>🎓 FGV — Cursos Gratuitos</strong><small>Direito, gestão, finanças, dados e tecnologia, com declaração de participação.</small></a>
+  <a class="linkcard" target="_blank" rel="noopener" href="https://sebrae.com.br/sites/PortalSebrae/cursosonline"><strong>🚀 Sebrae — Cursos Online</strong><small>Grátis: marketing digital, vendas, finanças e gestão para a Rede Brasília Digital.</small></a>
+  <a class="linkcard" target="_blank" rel="noopener" href="https://www.qconcursos.com/questoes-de-concursos/questoes?institute_ids[]=5672"><strong>✏️ QConcursos — Questões INSS</strong><small>Milhares de questões de concursos do INSS para treinar; parte gratuita com cadastro.</small></a>
+  <a class="linkcard" target="_blank" rel="noopener" href="https://www.cebraspe.org.br/concursos/inss_22"><strong>📄 Cebraspe — INSS 2022</strong><small>Página oficial do último concurso: edital, provas e gabaritos para estudar pelo material real.</small></a>
+  <a class="linkcard" target="_blank" rel="noopener" href="https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm"><strong>⚖️ Lei 8.213/1991 — Benefícios</strong><small>Texto oficial da lei dos benefícios da Previdência, direto no Planalto.</small></a>
+  <a class="linkcard" target="_blank" rel="noopener" href="https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm"><strong>⚖️ Lei 8.212/1991 — Custeio</strong><small>Texto oficial da lei de custeio da Seguridade Social, direto no Planalto.</small></a>
+  <a class="linkcard" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=direito+previdenci%C3%A1rio+INSS+concurso+aula+gratuita"><strong>▶️ Aulas grátis no YouTube</strong><small>Busca pronta: direito previdenciário para INSS. Troque a matéria na busca conforme o dia.</small></a>
+  <a class="linkcard" target="_blank" rel="noopener" href="https://blog.grancursosonline.com.br/concurso-inss/"><strong>📰 Gran — Notícias do concurso INSS</strong><small>Acompanhamento do pedido de vagas e do próximo edital.</small></a>
+ </div></div>
+</section>
+
+<section id="noticias">
+ <div class="card"><img class="secphoto" loading="lazy" alt="Jornal e notícias" src="https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=900">
+ <h2>📰 Notícias rápidas</h2>
+ <p class="big" id="newsDate"></p>
+ <div class="ticker"><span>📰 Brasil &nbsp;•&nbsp; 🏛️ INSS e Previdência &nbsp;•&nbsp; 🎓 Concursos &nbsp;•&nbsp; ⚽ Esporte &nbsp;•&nbsp; 💰 Economia &nbsp;•&nbsp; 📍 Brasília e Entorno &nbsp;•&nbsp; Toque numa fonte abaixo para ler o que saiu hoje 👇</span></div>
+ <p class="muted">Toque e leia direto na fonte, atualizado na hora. Este app não inventa manchete: quem traz a notícia do dia é a fonte oficial.</p>
+ <div class="linkgrid">
+  <a class="linkcard" target="_blank" rel="noopener" href="https://g1.globo.com/"><strong>🌎 G1 — Brasil e mundo</strong><small>Manchetes do dia: Brasil, mundo, economia, tecnologia e esporte.</small></a>
+  <a class="linkcard" target="_blank" rel="noopener" href="https://agenciabrasil.ebc.com.br/"><strong>🏛️ Agência Brasil</strong><small>Notícias oficiais do governo federal, sem sensacionalismo.</small></a>
+  <a class="linkcard" target="_blank" rel="noopener" href="https://www.gov.br/inss/pt-br/noticias"><strong>🧾 INSS — Notícias oficiais</strong><small>Benefícios, serviços e avisos direto do INSS no gov.br.</small></a>
+  <a class="linkcard" target="_blank" rel="noopener" href="https://folha.qconcursos.com/"><strong>🎓 Folha Dirigida / QConcursos</strong><small>Concursos abertos, editais previstos e o concurso do INSS.</small></a>
+  <a class="linkcard" target="_blank" rel="noopener" href="https://blog.grancursosonline.com.br/concurso-inss/"><strong>📚 Gran — Concurso INSS</strong><small>Situação do pedido de 10 mil vagas e próximos passos.</small></a>
+  <a class="linkcard" target="_blank" rel="noopener" href="https://g1.globo.com/df/distrito-federal/"><strong>📍 G1 Distrito Federal</strong><small>Brasília, Entorno e Valparaíso de Goiás.</small></a>
+  <a class="linkcard" target="_blank" rel="noopener" href="https://ge.globo.com/"><strong>⚽ GE — Esporte</strong><small>Futebol brasileiro e mundial, incluindo o Tricolor.</small></a>
+  <a class="linkcard" target="_blank" rel="noopener" href="https://g1.globo.com/economia/"><strong>💰 G1 Economia</strong><small>Salário mínimo, preços, emprego e seu bolso.</small></a>
+ </div>
+ <p><button id="newsSpeak">🔊 Ouvir o resumo rápido</button></p></div>
 </section>
 
 <section id="alarmes">
@@ -191,12 +292,15 @@ nav button .emo{display:block;font-size:20px}
 </main>
 
 <nav id="menu">
- <button data-tab="hoje" class="active"><span class="emo">🏠</span>Hoje</button><button data-tab="oracao"><span class="emo">🙏</span>Oração</button><button data-tab="treino"><span class="emo">🏋️</span>Treino</button><button data-tab="comida"><span class="emo">🥗</span>Comida</button><button data-tab="alarmes"><span class="emo">⏰</span>Alarmes</button><button data-tab="meta"><span class="emo">🎯</span>Meta</button>
+ <button data-tab="hoje" class="active"><span class="emo">🏠</span>Hoje</button><button data-tab="oracao"><span class="emo">🙏</span>Oração</button><button data-tab="treino"><span class="emo">🏋️</span>Treino</button><button data-tab="comida"><span class="emo">🥗</span>Comida</button><button data-tab="estudos"><span class="emo">🎓</span>Estudos</button><button data-tab="noticias"><span class="emo">📰</span>Notícias</button><button data-tab="alarmes"><span class="emo">⏰</span>Alarmes</button><button data-tab="meta"><span class="emo">🎯</span>Meta</button>
 </nav>
 
 <div id="alarmOverlay"><div class="alarmBox"><p class="big">Alarme da rotina</p><h2 id="alarmTitle"></h2><p id="alarmText"></p>
 <button id="alarmDone">Feito</button><button class="alt" id="alarmSpeak">Ouvir de novo</button><button class="ghost" id="alarmSnooze">Soneca 5 min</button></div></div>
 
+<div class="fx" id="waterFx" aria-hidden="true"><div class="fill"></div><div class="wave"></div><div class="fxmsg" id="waterMsg">💧 Água!</div></div>
+<div class="fx" id="trainFx" aria-hidden="true"><div class="energy"></div><div class="bigdoll">🏋️</div><div class="fxmsg" id="trainMsg">🔥 Bora treinar!</div></div>
+<div class="fx" id="studyFx" aria-hidden="true"><div class="energy" style="border-color:rgba(56,189,248,.9);box-shadow:0 0 70px #38bdf8,inset 0 0 60px rgba(250,204,21,.8)"></div><div class="bigdoll">🎓</div><div class="fxmsg">⭐ Estudo feito!</div></div>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
@@ -213,7 +317,9 @@ const steps=[
 ["12:00","Almoço","Almoce o prato do dia e beba água."],
 ["16:36","Fim do trabalho","Fim do expediente."],
 ["18:20","Chegar em casa","Chegou em casa. Troque de roupa e descanse um pouco."],
-["19:00","Jantar","Jante o prato do dia."],
+["18:40","Jantar","Jante o prato do dia, sem celular na mesa."],
+["19:10","Estudo INSS","Estude a matéria do dia: 50 minutos de teoria, pausa e 40 minutos de questões e revisão."],
+["20:50","Notícias rápidas","Veja as notícias do dia nas fontes oficiais, rapidinho."],
 ["21:30","Oração da noite","Agradeça pelo dia e entregue a noite a Deus."],
 ["22:00","Dormir","Hora de dormir. Desligue o celular."]];
 const waterTimes=["07:00","09:00","11:00","13:00","15:00","17:00","20:00"];
@@ -402,6 +508,75 @@ renderSteps();renderWater();renderMenu(menuDate);renderWorkout();renderAlarms();
  $$(".card,.photocard,.shortcut,.nextbar").forEach(el=>{el.classList.add("reveal");io.observe(el)});
  const wp=$("#waterPhoto");if(wp)wp.onclick=()=>{store.set("water-"+todayKey(),store.get("water-"+todayKey(),0)+1);renderWater();if(navigator.vibrate)navigator.vibrate(60);wp.querySelector(".cap small").textContent="💧 "+store.get("water-"+todayKey(),0)+"/8 copos hoje"};
 })();
+
+// --- efeitos gigantes: agua, treino, estudo ---
+const reducedFx=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function bubbleSound(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();[420,620,860,1180].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.setValueAtTime(f,ctx.currentTime+i*.13);o.frequency.exponentialRampToValueAtTime(f*1.7,ctx.currentTime+i*.13+.16);o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.16,ctx.currentTime+i*.13);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.13+.22);o.start(ctx.currentTime+i*.13);o.stop(ctx.currentTime+i*.13+.24)})}catch(e){}}
+function powerSound(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();[196,262,330,392,523].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.22,ctx.currentTime+i*.11);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.11+.3);o.start(ctx.currentTime+i*.11);o.stop(ctx.currentTime+i*.11+.32)})}catch(e){}}
+function showFx(id,ms){const fx=$(id);if(!fx)return;fx.classList.remove("show");void fx.offsetWidth;fx.classList.add("show");setTimeout(()=>fx.classList.remove("show"),ms)}
+function waterEffect(){
+ const n=store.get("water-"+todayKey(),0);
+ $("#waterMsg").innerHTML="💧 "+n+"/8 copos"+(n>=8?"<br>Meta batida! 🎉":"");
+ const fx=$("#waterFx");
+ fx.querySelectorAll(".drop,.bubble").forEach(e=>e.remove());
+ if(!reducedFx){for(let i=0;i<26;i++){const d=document.createElement("span");d.className="drop";d.textContent=i%3?"💧":"🫧";d.style.left=Math.random()*96+"%";d.style.animationDelay=(Math.random()*.7)+"s";d.style.fontSize=(24+Math.random()*30)+"px";fx.appendChild(d)}
+ for(let i=0;i<22;i++){const b=document.createElement("span");b.className="bubble";const sz=12+Math.random()*38;b.style.width=b.style.height=sz+"px";b.style.left=Math.random()*96+"%";b.style.animationDelay=(Math.random()*1.1)+"s";fx.appendChild(b)}}
+ showFx("#waterFx",2600);bubbleSound();if(navigator.vibrate)navigator.vibrate([70,50,120]);
+}
+function confettiInto(fx,emojis){fx.querySelectorAll(".confetti,.drop").forEach(e=>e.remove());if(reducedFx)return;
+ const colors=["#dc2626","#facc15","#38bdf8","#22c55e","#f9fafb","#f472b6"];
+ for(let i=0;i<70;i++){const c=document.createElement("span");c.className="confetti";c.style.left=Math.random()*98+"%";c.style.background=colors[i%colors.length];c.style.animationDelay=(Math.random()*.9)+"s";c.style.transform="rotate("+(Math.random()*360)+"deg)";fx.appendChild(c)}
+ (emojis||[]).forEach((e,i)=>{const d=document.createElement("span");d.className="drop";d.textContent=e;d.style.left=(8+i*16)+"%";d.style.animationDelay=(i*.14)+"s";d.style.fontSize="44px";fx.appendChild(d)});}
+function trainEffect(msg){$("#trainMsg").textContent=msg||"🔥 Bora treinar!";confettiInto($("#trainFx"),["💪","🔥","🏋️","❤️","⭐","🎉"]);showFx("#trainFx",3000);powerSound();if(navigator.vibrate)navigator.vibrate([120,60,120,60,220])}
+function studyEffect(){confettiInto($("#studyFx"),["📚","⭐","🎓","✏️","🏆","💡"]);showFx("#studyFx",3000);powerSound();if(navigator.vibrate)navigator.vibrate([90,50,160])}
+function addWater(){store.set("water-"+todayKey(),store.get("water-"+todayKey(),0)+1);renderWater();waterEffect();
+ const wp=$("#waterPhoto");if(wp)wp.querySelector(".cap small").textContent="💧 "+store.get("water-"+todayKey(),0)+"/8 copos hoje"}
+$("#waterShortcut").onclick=addWater;
+const wp2=$("#waterPhoto");if(wp2)wp2.onclick=addWater;
+const td=$("#trainDone");if(td)td.onclick=()=>{const d=store.get("done-"+todayKey(),{});const i=steps.findIndex(s=>s[1].includes("Treino"));if(i>=0){d[i]=true;store.set("done-"+todayKey(),d);renderSteps()}trainEffect("🔥 Treino marcado! Você é gigante!")};
+$$("[data-timer]").forEach(b=>b.addEventListener("click",()=>trainEffect("⏱️ Cronômetro rodando. Força!")));
+
+// --- estudos INSS ---
+const subjects=[
+["Seguridade Social e Direito Previdenciário",70,"Regime Geral, segurados, custeio, benefícios, pensões, assistência, Lei 8.212 e Lei 8.213. É mais da metade da prova."],
+["Língua Portuguesa",14,"Interpretação de texto, gramática, ortografia, pontuação e concordância."],
+["Direito Constitucional",10,"Direitos fundamentais, organização do Estado, poderes e seguridade na Constituição."],
+["Direito Administrativo",10,"Administração pública, atos, agentes, licitações e responsabilidade do Estado."],
+["Ética no Serviço Público",6,"Código de ética, deveres, proibições e atendimento ao cidadão."],
+["Informática",5,"Windows, Office, internet, segurança e conceitos de redes."],
+["Raciocínio Lógico-Matemático",5,"Proposições, conjuntos, porcentagens, regra de três e sequências."]];
+const weekPlan=[
+["Domingo","Descanso + atualidades","Leitura leve de notícias e revisão de 15 min. Sem culpa: descanso também estuda."],
+["Segunda","Previdenciário 1","Seguridade Social: princípios, Regime Geral e segurados + 20 questões."],
+["Terça","Português + Lógico","Interpretação de texto e gramática; depois raciocínio lógico + 20 questões."],
+["Quarta","Previdenciário 2","Custeio e contribuições (Lei 8.212) + 20 questões."],
+["Quinta","Constitucional + Administrativo","Direitos fundamentais e administração pública + 20 questões."],
+["Sexta","Previdenciário 3","Benefícios e pensões (Lei 8.213) + 20 questões."],
+["Sábado","Simulado / revisão","Simulado certo/errado estilo Cebraspe ou revisão de todos os erros da semana + informática e ética."]];
+function renderStudy(){
+ const dow=new Date().getDay(),plan=weekPlan[dow];
+ $("#studyToday").textContent="Hoje ("+plan[0]+"): "+plan[1];
+ const goals=[["Teoria da matéria do dia — 50 min",plan[2]],["Questões — 20 itens", "Corrija e anote o porquê de cada erro. Erro anula acerto: em branco vale mais que chute."],["Revisão rápida — 10 min","Releia os erros de ontem e os artigos das leis que caíram nas questões."]];
+ const done=store.get("study-"+todayKey(),{});
+ $("#studyGoals").innerHTML=goals.map((g,i)=>`<div class="step ${done[i]?"done":""}"><div style="flex:1"><strong class="what">${g[0]}</strong><div class="muted">${g[1]}</div></div><button data-goal="${i}">${done[i]?"Feito ⭐":"Marcar"}</button></div>`).join("");
+ $$("[data-goal]").forEach(b=>b.onclick=()=>{const d=store.get("study-"+todayKey(),{});d[b.dataset.goal]=!d[b.dataset.goal];store.set("study-"+todayKey(),d);
+   if(Object.values(d).filter(Boolean).length===3)markStudyDay();renderStudy()});
+ const n=Object.values(done).filter(Boolean).length;
+ $("#studyProgress").style.width=(n/3*100)+"%";
+ const days=store.get("studyDays",[]);
+ $("#studyStreak").innerHTML="📅 Dias de estudo completos: <strong>"+days.length+"</strong>"+(days.includes(todayKey())?" · hoje já conta! ⭐":" · complete as 3 metas de hoje para contar o dia.");
+ $("#subjects").innerHTML=subjects.map(s=>`<div class="subject"><div class="pct">${s[1]}<small style="display:block;font-size:13px;color:#d1d5db">itens</small></div><div><strong>${s[0]}</strong><div class="muted">${s[2]}</div></div></div>`).join("");
+ $("#weekPlan").innerHTML=weekPlan.map((d,i)=>`<div class="step ${i===dow?"":""}" style="${i===dow?"border-color:#facc15":""}"><div style="flex:1"><strong>${i===dow?"👉 ":""}${d[0]} — ${d[1]}</strong><div class="muted">${d[2]}</div></div></div>`).join("");
+}
+function markStudyDay(){const days=store.get("studyDays",[]);if(!days.includes(todayKey())){days.push(todayKey());store.set("studyDays",days)}}
+$("#studyDoneBtn").onclick=()=>{store.set("study-"+todayKey(),{0:true,1:true,2:true});markStudyDay();renderStudy();studyEffect();speak("Estudo de hoje feito. Constância aprova, Gabriel.")};
+$("#studySpeak").onclick=()=>{const p=weekPlan[new Date().getDay()];speak("Plano de estudo de hoje, "+p[0]+": "+p[1]+". "+p[2]+" Bloco das dezenove e dez às vinte e cinquenta, com pausa e questões.")};
+renderStudy();
+
+// --- noticias ---
+$("#newsDate").textContent="Hoje é "+new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+".";
+$("#newsSpeak").onclick=()=>speak("Notícias rápidas de hoje. Toque numa fonte para ler direto: G1 para Brasil e mundo, Agência Brasil para notícias oficiais, INSS no gov.br para benefícios, e Folha Dirigida para concursos, incluindo o INSS. Sem manchete inventada: a notícia vem da fonte.");
+
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>

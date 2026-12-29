@@ -18,3 +18,10 @@ App web independente da rotina do Gabriel. Funciona em qualquer celular ou PC pe
 Abra o link publicado, toque em **Baixar / instalar app** (ou no menu do navegador: Adicionar à tela inicial). Para os alarmes tocarem com o app fechado, baixe os alarmes .ics e adicione ao calendário do celular, e no Android libere a bateria sem restrição para o navegador/app.
 
 Meta de janeiro a abril de 2027: recomposição corporal (perder gordura e ganhar massa), sem promessa de resultado garantido.
+
+## Estudos INSS e notícias (29/12/2026)
+
+- Efeito de água ao beber água (ondas, gotas, bolhas e som) e efeito de energia/confete ao treinar e ao concluir o estudo
+- Aba Estudos: rotina diária para o concurso INSS pelo último edital real (Edital nº 1-INSS/2022, Cebraspe, Técnico do Seguro Social — ainda sem edital novo aberto), bloco 19:10–20:50, plano da semana, metas marcáveis e links de cursos grátis (EV.G, Fundação Bradesco, FGV, Sebrae, QConcursos, leis no Planalto)
+- Aba Notícias rápidas com links diretos para G1, Agência Brasil, INSS/gov.br, concursos e esporte
+- Atalhos superiores: Água, Treino, Bíblia, Estudos, Notícias e Alarmes; menu fixo com 8 abas
