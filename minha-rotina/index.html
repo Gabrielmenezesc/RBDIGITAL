@@ -136,6 +136,14 @@ section.active{animation:secin .55s cubic-bezier(.2,.9,.25,1)}
 @media(prefers-reduced-motion:reduce){.fx .wave,.drop,.bubble,.confetti,.energy,.bigdoll,.ticker span,.studybar div{animation:none}section.active{animation:none}}
 
 @media(min-width:800px){h1{font-size:44px}main{padding:24px}.shortcuts{grid-template-columns:repeat(6,1fr)}.shortcut{min-height:132px}.shortcut svg{width:60px;height:60px}}
+
+/* inicio com tudo: menu de baixo simples */
+nav{grid-template-columns:repeat(3,1fr)}nav button{font-size:17px;padding:12px 2px;font-weight:800}nav button .emo{font-size:24px}
+body{padding-bottom:86px}
+.hometitle{font-size:24px;font-weight:900;margin:16px 2px 2px}
+.homesub{margin:0 2px 4px;color:#fecaca;font-size:16px;font-weight:700}
+.backbtn{background:#374151;margin:0 0 12px}
+@media(min-width:800px){.shortcuts{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -143,6 +151,7 @@ section.active{animation:secin .55s cubic-bezier(.2,.9,.25,1)}
 <main>
 <section id="hoje" class="active">
  <div class="scene" id="scene" aria-label="Cena animada: arraste para girar o coração"><div class="bgphoto"></div><div class="shade"></div><div class="floor"></div><span class="floatemo" style="left:6%;top:14%">💧</span><span class="floatemo" style="right:7%;top:10%;animation-delay:.7s">🏋️</span><span class="floatemo" style="left:10%;bottom:18%;animation-delay:1.2s">📖</span><span class="floatemo" style="right:11%;bottom:16%;animation-delay:1.7s">🙏</span><span class="floatemo" style="left:44%;top:6%;animation-delay:.4s">❤️</span><div class="ring r1"></div><div class="ring r2"></div><div class="heartwrap"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="hg" cx="35%" cy="28%"><stop offset="0%" stop-color="#fca5a5"/><stop offset="45%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient></defs><path d="M50 88C18 64 8 46 8 30 8 15 19 6 31 6c9 0 16 5 19 12 3-7 10-12 19-12 12 0 23 9 23 24 0 16-10 34-42 58Z" fill="url(#hg)"/><ellipse cx="32" cy="26" rx="10" ry="6" fill="#fff" opacity=".45" transform="rotate(-24 32 26)"/></svg></div><div class="orbit"><span class="chip c1"><svg viewBox="0 0 64 64"><path d="M32 4C32 4 12 28 12 40a20 20 0 0 0 40 0C52 28 32 4 32 4Z" fill="#38bdf8"/></svg></span><span class="chip c2"><svg viewBox="0 0 64 64"><rect x="4" y="24" width="8" height="16" rx="2" fill="#f9fafb"/><rect x="13" y="18" width="8" height="28" rx="2" fill="#dc2626"/><rect x="43" y="18" width="8" height="28" rx="2" fill="#dc2626"/><rect x="52" y="24" width="8" height="16" rx="2" fill="#f9fafb"/><rect x="21" y="29" width="22" height="6" fill="#fbbf24"/></svg></span><span class="chip c3"><svg viewBox="0 0 64 64"><path d="M14 8h32a6 6 0 0 1 6 6v42H20a6 6 0 0 1-6-6Z" fill="#b45309"/><path d="M33 18v18M25 25h16" stroke="#fff7ed" stroke-width="5" stroke-linecap="round"/></svg></span></div><div class="scenelabel">❤️ Coração, fé e constância · arraste 👆</div></div>
+ <h2 class="hometitle">🏠 Tudo aqui no início</h2><p class="homesub">Toque num desenho para abrir. Embaixo ficam só Hoje, Notícias e Meta.</p>
  <div class="shortcuts" aria-label="Atalhos rápidos">
   <button class="shortcut water" id="waterShortcut"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C32 4 12 28 12 40a20 20 0 0 0 40 0C52 28 32 4 32 4Z" fill="#38bdf8"/><path d="M22 42a10 10 0 0 0 8 10" stroke="#e0f2fe" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span class="emo" aria-hidden="true">💧</span><span class="lab">Água</span><span class="sub"><span id="waterCount">0</span>/8 copos · tocar soma</span></button>
   <button class="shortcut train" data-goto="treino"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="24" width="8" height="16" rx="2" fill="#f9fafb"/><rect x="13" y="18" width="8" height="28" rx="2" fill="#dc2626"/><rect x="43" y="18" width="8" height="28" rx="2" fill="#dc2626"/><rect x="52" y="24" width="8" height="16" rx="2" fill="#f9fafb"/><rect x="21" y="29" width="22" height="6" fill="#fbbf24"/></svg><span class="emo" aria-hidden="true">🏋️</span><span class="lab">Treino</span><span class="sub" id="trainSub">treino de hoje</span></button>
@@ -150,6 +159,9 @@ section.active{animation:secin .55s cubic-bezier(.2,.9,.25,1)}
   <button class="shortcut" data-goto="estudos" style="border-color:#b45309"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14c8-4 16-4 24 2 8-6 16-6 24-2v36c-8-4-16-4-24 2-8-6-16-6-24-2Z" fill="#f9fafb"/><path d="M32 16v36" stroke="#dc2626" stroke-width="4"/><path d="M14 24c5-2 9-2 13 0M37 24c5-2 9-2 13 0M14 34c5-2 9-2 13 0M37 34c5-2 9-2 13 0" stroke="#374151" stroke-width="3" stroke-linecap="round"/></svg><span class="emo" aria-hidden="true">🎓</span><span class="lab">Estudos</span><span class="sub">INSS + cursos grátis</span></button>
   <button class="shortcut" data-goto="noticias" style="border-color:#0369a1"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="42" height="44" rx="4" fill="#f9fafb"/><path d="M50 20h6v28a6 6 0 0 1-6 6" fill="#d1d5db"/><rect x="14" y="16" width="20" height="12" fill="#dc2626"/><path d="M14 36h30M14 44h30M38 16h6M38 23h6" stroke="#374151" stroke-width="4" stroke-linecap="round"/></svg><span class="emo" aria-hidden="true">📰</span><span class="lab">Notícias</span><span class="sub">rápidas do dia</span></button>
   <button class="shortcut" data-goto="alarmes"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10a16 16 0 0 1 16 16c0 12 4 16 4 16H12s4-4 4-16a16 16 0 0 1 16-16Z" fill="#fbbf24"/><circle cx="32" cy="50" r="6" fill="#dc2626"/><path d="M32 4v6" stroke="#f9fafb" stroke-width="5" stroke-linecap="round"/></svg><span class="emo" aria-hidden="true">⏰</span><span class="lab">Alarmes</span><span class="sub">com fala</span></button>
+  <button class="shortcut" data-goto="oracao" style="border-color:#7c3aed"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 54V26a6 6 0 0 1 12 0v-8a5 5 0 0 1 10 0v14c0 12-6 22-16 22Z" fill="#fbbf24"/><path d="M24 34c-5-6-12-4-11 2 1 7 6 14 11 18" fill="#f59e0b"/></svg><span class="emo" aria-hidden="true">🙏</span><span class="lab">Oração</span><span class="sub">manhã e noite</span></button>
+  <button class="shortcut" data-goto="comida" style="border-color:#16a34a"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30h48a24 18 0 0 1-48 0Z" fill="#f9fafb"/><path d="M18 26c2-10 12-14 14-6 4-8 16-6 16 4" fill="#22c55e"/><circle cx="24" cy="24" r="5" fill="#dc2626"/><circle cx="42" cy="22" r="5" fill="#f59e0b"/></svg><span class="emo" aria-hidden="true">🥗</span><span class="lab">Comida</span><span class="sub">pratos do dia</span></button>
+  <button class="shortcut" data-goto="meta" style="border-color:#dc2626"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#f9fafb"/><circle cx="32" cy="32" r="18" fill="#dc2626"/><circle cx="32" cy="32" r="10" fill="#f9fafb"/><circle cx="32" cy="32" r="4" fill="#dc2626"/></svg><span class="emo" aria-hidden="true">🎯</span><span class="lab">Meta</span><span class="sub">jan a abr 2027</span></button>
  </div>
  <div class="photostrip" aria-label="Fotos da rotina — arraste para o lado">
   <button class="photocard" data-goto="treino"><img loading="lazy" alt="Treino em casa" src="https://images.pexels.com/photos/6193550/pexels-photo-6193550.jpeg?auto=compress&cs=tinysrgb&w=800"><span class="cap">🏋️ Treino em casa<small>força, cardio e mobilidade</small></span></button>
@@ -179,6 +191,7 @@ section.active{animation:secin .55s cubic-bezier(.2,.9,.25,1)}
 </section>
 
 <section id="oracao">
+ <button class="backbtn" data-goto="hoje">🏠 Voltar ao início</button>
  <div class="card"><img class="secphoto" loading="lazy" alt="Bíblia aberta para leitura" src="https://images.pexels.com/photos/8383423/pexels-photo-8383423.jpeg?auto=compress&cs=tinysrgb&w=900"><h2>🙏 Momento de oração</h2>
  <h3>05:05 — Oração da manhã</h3><p id="morningPrayer"></p>
  <h3>05:08 — Leitura bíblica do dia</h3><p class="big" id="bibleReading"></p>
@@ -188,6 +201,7 @@ section.active{animation:secin .55s cubic-bezier(.2,.9,.25,1)}
 </section>
 
 <section id="treino">
+ <button class="backbtn" data-goto="hoje">🏠 Voltar ao início</button>
  <div class="card"><img class="secphoto" loading="lazy" alt="Treino em casa" src="https://images.pexels.com/photos/6193550/pexels-photo-6193550.jpeg?auto=compress&cs=tinysrgb&w=900"><h2>🏋️ Treino em casa</h2><div class="doll" aria-hidden="true"><div class="head"></div><div class="arm l"></div><div class="arm r"></div><div class="body"></div></div>
  <p class="big" id="todayWorkout"></p><div id="workoutTypes"></div>
  <h3>Cronômetro</h3><p class="big" id="timer">00:30</p>
@@ -197,6 +211,7 @@ section.active{animation:secin .55s cubic-bezier(.2,.9,.25,1)}
 </section>
 
 <section id="comida">
+ <button class="backbtn" data-goto="hoje">🏠 Voltar ao início</button>
  <div class="card"><img class="secphoto" loading="lazy" alt="Prato saudável" src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=900"><h2>🥗 Comida do dia</h2><p class="muted">Cardápio de 1º de janeiro a 30 de abril de 2027, sem carne de porco. Café da manhã, lanches, almoço, jantar e ceia mudam todo dia.</p>
  <p><button id="prevDay" class="ghost">Dia anterior</button><button id="nextDay">Próximo dia</button>
  <input type="date" id="menuDate" min="2027-01-01" max="2027-04-30"></p>
@@ -206,6 +221,7 @@ section.active{animation:secin .55s cubic-bezier(.2,.9,.25,1)}
 
 
 <section id="estudos">
+ <button class="backbtn" data-goto="hoje">🏠 Voltar ao início</button>
  <div class="card"><img class="secphoto" loading="lazy" alt="Livros de estudo" src="https://images.pexels.com/photos/590590/pexels-photo-590590.jpeg?auto=compress&cs=tinysrgb&w=900">
  <h2>🎓 Estudos — concurso INSS</h2>
  <p class="big" id="studyToday"></p>
@@ -248,6 +264,7 @@ section.active{animation:secin .55s cubic-bezier(.2,.9,.25,1)}
 </section>
 
 <section id="noticias">
+ <button class="backbtn" data-goto="hoje">🏠 Voltar ao início</button>
  <div class="card"><img class="secphoto" loading="lazy" alt="Jornal e notícias" src="https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=900">
  <h2>📰 Notícias rápidas</h2>
  <p class="big" id="newsDate"></p>
@@ -267,6 +284,7 @@ section.active{animation:secin .55s cubic-bezier(.2,.9,.25,1)}
 </section>
 
 <section id="alarmes">
+ <button class="backbtn" data-goto="hoje">🏠 Voltar ao início</button>
  <div class="card"><h2>⏰ Alarmes com fala</h2>
  <p>Ative e deixe o app aberto ou instalado. No horário, ele apita, vibra, mostra a tela do alarme e fala o que deve ser feito.</p>
  <button id="alarmToggle">Ativar alarmes com fala</button>
@@ -279,6 +297,7 @@ section.active{animation:secin .55s cubic-bezier(.2,.9,.25,1)}
 </section>
 
 <section id="meta">
+ <button class="backbtn" data-goto="hoje">🏠 Voltar ao início</button>
  <div class="card"><h2>🎯 Meta janeiro a abril de 2027</h2>
  <p>Perder gordura e ganhar massa ao mesmo tempo é recomposição corporal. Perder até 10 kg de gordura em 4 meses é meta forte e possível com constância; ganhar 10 kg de músculo puro no mesmo período é mais do que o corpo costuma construir. Sem promessa garantida: o plano é constância, proteína, treino progressivo, sono e água.</p>
  <p><label>Peso (kg) <input type="number" step="0.1" id="weight"></label>
@@ -292,7 +311,7 @@ section.active{animation:secin .55s cubic-bezier(.2,.9,.25,1)}
 </main>
 
 <nav id="menu">
- <button data-tab="hoje" class="active"><span class="emo">🏠</span>Hoje</button><button data-tab="oracao"><span class="emo">🙏</span>Oração</button><button data-tab="treino"><span class="emo">🏋️</span>Treino</button><button data-tab="comida"><span class="emo">🥗</span>Comida</button><button data-tab="estudos"><span class="emo">🎓</span>Estudos</button><button data-tab="noticias"><span class="emo">📰</span>Notícias</button><button data-tab="alarmes"><span class="emo">⏰</span>Alarmes</button><button data-tab="meta"><span class="emo">🎯</span>Meta</button>
+ <button data-tab="hoje" class="active"><span class="emo">🏠</span>Hoje</button><button data-tab="noticias"><span class="emo">📰</span>Notícias</button><button data-tab="meta"><span class="emo">🎯</span>Meta</button>
 </nav>
 
 <div id="alarmOverlay"><div class="alarmBox"><p class="big">Alarme da rotina</p><h2 id="alarmTitle"></h2><p id="alarmText"></p>
